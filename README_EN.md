@@ -77,7 +77,7 @@ Light/dark themes are driven by CSS variables; the vinyl player, force-directed 
 | --- | --- |
 | Framework | Astro 7.1.6 |
 | UI / styling / types | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
-| Build | 59 pages / ~6.5s (Node 24 · pnpm 10.18) |
+| Build | 59 pages / ~6.5s (Node 22.23.2 · pnpm 10.18) |
 | Runtime AI dependency | 0 (SmartToc reads static JSON; ChatWidget is optional) |
 | Third-party analytics | opt-in; no ID, no script |
 | Bilingual routes | `/` Chinese · `/en/` English |
@@ -131,7 +131,7 @@ pnpm build        # static output in dist/
 pnpm preview      # preview the build
 ```
 
-Verified build: **64 pages in ~8 seconds** (2026-11-29, Node 24 / pnpm 10.18).
+Verified build: **59 pages in ~6.5 seconds** (2026-11-29, Node 22.23.2 / pnpm 10.18).
 
 ### The first four files to change
 

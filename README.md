@@ -77,7 +77,7 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 | --- | --- |
 | 框架 | Astro 7.1.6 |
 | UI / 样式 / 类型 | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
-| 构建 | 59 页 / 约 6.5 秒（Node 24 · pnpm 10.18） |
+| 构建 | 59 页 / 约 6.5 秒（Node 22.23.2 · pnpm 10.18） |
 | 运行时 AI 依赖 | 0（SmartToc 读静态 JSON；ChatWidget 可选） |
 | 第三方统计 | opt-in；不配 ID 不加载 |
 | 双语路由 | `/` 中文 · `/en/` 英文 |
@@ -131,7 +131,7 @@ pnpm build        # 静态构建到 dist/
 pnpm preview      # 预览构建结果
 ```
 
-构建验证：**64 个页面，约 8 秒**（2026-11-29，Node 24 / pnpm 10.18）。
+构建验证：**59 个页面，约 6.5 秒**（2026-11-29，Node 22.23.2 / pnpm 10.18）。
 
 ### 第一次改这 4 个地方
 
