@@ -1,0 +1,62 @@
+name: Bug report
+description: Something is broken in the theme (not in a site-specific page).
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in the details below.
+        **Do not paste tokens, API keys, Gist IDs, account numbers, or real position data.**
+  - type: input
+    id: version
+    attributes:
+      label: Theme version / commit
+      placeholder: "v1.1.0 or commit hash"
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, Node 24.16.0, pnpm 10.18.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. pnpm install
+        2. pnpm dev
+        3. open /article/...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / logs
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This happens on a core theme page (home/article/tags/categories/archives)
+        - label: This happens on a site-specific page (courses/tools/trading/cake/personal)
+        - label: I removed the site-specific pages according to the README reuse guide
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I have removed tokens, account numbers, and private data from logs/screenshots
+          required: true

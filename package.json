@@ -1,7 +1,7 @@
 {
   "name": "silentxx-astro-theme",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -114,12 +114,21 @@
   "keywords": [
     "astro",
     "astro-theme",
-    "blog",
-    "tailwind",
+    "astro-blog",
+    "blog-theme",
+    "tailwindcss",
+    "typescript",
+    "react",
+    "i18n",
+    "bilingual",
+    "dark-mode",
+    "seo",
     "toc",
     "smart-toc",
-    "i18n",
-    "silentxx"
+    "markdown",
+    "static-site",
+    "vercel",
+    "knowledge-graph"
   ],
   "repository": {
     "type": "git",

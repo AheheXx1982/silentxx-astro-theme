@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a theme-level feature or an improvement to the docs.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening, please check the roadmap in README and the v1.2 plan in `docs/技术文档.md`.
+        Features that help people **turn this repo into their own site** are prioritized.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      placeholder: "I want to ... but currently ..."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Core theme (layout/components/i18n/SEO)
+        - SmartToc
+        - Docs / migration
+        - Site-specific example
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

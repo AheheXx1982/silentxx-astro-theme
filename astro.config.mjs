@@ -9,6 +9,8 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 
 // https://astro.build/config
+const umamiId = process.env.PUBLIC_UMAMI_ID;
+
 export default defineConfig({
   site: siteConfig.site,
   i18n: {
@@ -51,11 +53,17 @@ export default defineConfig({
         ri: ['*'],
       },
     }),
-    umami({
-      id: '45cd2ace-8fe8-4d16-bbf2-3ecb3fb96a3d',
-      endpointUrl: 'https://silentxx.com',
-      hostUrl: 'https://silentxx.com',
-    }),
+    // Umami is opt-in: no PUBLIC_UMAMI_ID -> no analytics script at all.
+    // This prevents a fork from sending visitor data to the author's instance.
+    ...(umamiId
+      ? [
+          umami({
+            id: umamiId,
+            endpointUrl: process.env.PUBLIC_UMAMI_ENDPOINT || siteConfig.site,
+            hostUrl: process.env.PUBLIC_UMAMI_HOST || siteConfig.site,
+          }),
+        ]
+      : []),
   ],
   devToolbar: {
     enabled: true,

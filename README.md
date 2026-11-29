@@ -1,187 +1,359 @@
 # 🚀 SilentXx Astro Theme
 
-_为内容创作者打造的现代博客主题 · AI 智能目录 · 中英双语 · 精美排版_
+> **一套在生产站上跑了 15 个月的 Astro 7 博客主题。**
+> 五级智能目录 · 中英双语路由 · 知识图谱 · 构建期搜索索引 · 完整 SEO 基础设施
+>
+> _A production-tested Astro 7 blog theme with a 5-level Smart TOC, zh/en routing, a force-directed knowledge graph, and SEO out of the box._
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-7.x-ff5d01?logo=astro)](https://astro.build/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4.x-38b2ac?logo=tailwind-css)](https://tailwindcss.com/)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://reactjs.org/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://vercel.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript)](https://www.typescriptlang.org/)
+[![Node](https://img.shields.io/badge/Node.js-%E2%89%A522-339933?logo=node.js)](https://nodejs.org/)
+[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[🌍 Live Demo](https://www.silentxx.com) • [📖 English Docs](./README_EN.md) •
-[🚀 Quick Start](#-安装部署--installation--deployment) • [🏗️ Architecture](#-项目结构--project-structure) • [📑 智能目录](#-智能目录--smart-toc)
+[🌍 在线演示](https://silentxx.com) · [📖 English](README_EN.md) · [📚 文档](#-文档索引) · [🧭 来时路](docs/来时路.md) · [🐛 提 Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
 
----
-
-## 📖 项目简介 / Project Overview
-
-SilentXx Astro Theme 是一个从生产环境沉淀而来的开源博客主题——SilentXx 主站每天在用它发布内容，你拿到的是经过真实世界检验的代码。
-
-**核心理念**：
-
-- **每一篇文章，都值得一个可用的目录**——不管它有没有标题结构（这就是内置 SmartToc 的使命）
-- **写作体验优先**——放下 Markdown 文件，剩下的交给主题：目录、搜索、双语、SEO 全自动
-- **美是功能的一部分**——亮暗双主题、黑胶音乐播放器、标签关系图谱，细节即诚意
-
-**它能做什么**：中英双语内容自动路由、侧边智能目录、分类标签体系、RSS/Sitemap、音乐播放器、AI 助手接入位——一个内容创作者需要的，都在这里了。
+![SilentXx Astro Theme 亮色首页](docs/screenshots/home-light.webp)
 
 ---
 
-## ✨ 核心功能 / Key Features
+## 👀 先说清楚：这是什么，不是什么
 
-| 功能                          | 说明                                                                  |
-| ----------------------------- | --------------------------------------------------------------------- |
-| 📑 **智能目录（SmartToc）**   | ★ 主题灵魂：五级降级链，无标题文章也能有可用导航（详见下方专章）      |
-| 🌐 **中英双语**               | i18n 路由（`/` 中文 + `/en/` 英文），一套代码两个语言版本              |
-| 🎨 **Tailwind CSS**           | 亮色/暗色双主题，精美排版，CSS 变量可定制                              |
-| 🎵 **音乐播放器**             | 黑胶风格悬浮播放器，最小化卡通脸，拖拽 + 吸附                          |
-| 🗺️ **标签图谱**               | Obsidian 风格 SVG 力导向关系图谱（缩放/拖拽/呼吸动效）                 |
-| 🎨 **shadcn/ui**              | 现代化组件库，一致的设计语言                                           |
-| 📱 **响应式设计**             | 多设备适配，移动端抽屉菜单                                             |
-| 🤖 **AI 助手接入位**          | ChatWidget 组件就位，配好 `PUBLIC_COMPANION_API` 即可启用              |
-| 🏷️ **分类与标签**             | 内容组织开箱即用，`_config.yml` 一行配置分类映射                       |
-| 📰 **RSS + Sitemap**          | 中英双语 RSS Feed + 全站 Sitemap，自动生成                             |
+这个仓库很容易被误解成“clone 下来就能开博客的脚手架”。它不是。先把边界说清楚，省得彼此浪费时间。
+
+| | |
+| --- | --- |
+| ✅ **它是什么** | 一套从日更生产站沉淀下来的 **Astro 主题实现**：布局、组件、双语路由、智能目录、图谱、SEO、RSS/Sitemap 都是真实在跑的代码，不是 demo 拼图。 |
+| ✅ **适合谁** | 想把 Astro 博客做得“有细节”的开发者；需要中文排版、双语、长文目录、知识图谱的内容创作者；想二次开发一套内容站底座的人。 |
+| ⚠️ **它现在还不是** | 一个零配置、`create astro` 式的纯模板。仓库里仍带着作者站点的展示页（课程、工具、交易、蛋糕等），个人品牌配置也是写死的。**直接部署会得到“寂静猎手”的站点，不是你的。** |
+| 🎯 **v1.2 要做的** | 把这些站点专属页抽出去，留下一个 `examples/minimal` 纯主题目录；再补一份“删哪些、改哪些”的迁移脚本。在那之前，请按下方「复用指南」手动裁剪。 |
+
+**一句话**：把它当成一套**可以拆的、经过实战检验的主题零件库**，而不是一个开箱即用的成品。这样你会用得很舒服。
 
 ---
 
-## 🏗️ 项目结构 / Project Structure
+## ✨ 为什么值得看
 
-```plaintext
-silentxx-astro-theme/
-├── src/
-│   ├── components/         # 组件库（SmartToc/播放器/AI助手/图谱/卡片等）
-│   ├── constants/          # 常量配置（site-config/i18n/category）
-│   ├── content/
-│   │   └── blog/           # 博客内容（中文 + en/ 英文）
-│   ├── layouts/            # 布局模板
-│   ├── lib/                # 核心库（content/cover/i18n/utils）
-│   ├── pages/              # 页面路由 + RSS/Sitemap 端点
-│   ├── scripts/            # Shoka 配置转换等
-│   ├── store/              # 全局状态
-│   └── styles/             # 样式文件
-├── public/                 # 静态资源
-│   ├── assets/             # Neural Core 特效资源
-│   └── img/                # 图片资源（统一 1080px webp）
-├── _config.yml             # Shoka 分类映射（category_map）
-├── astro.config.mjs        # Astro 配置
-├── tailwind.config.mjs     # Tailwind CSS 配置
-└── package.json            # 项目依赖（pnpm）
+### 1. 智能目录不是“暂无目录”
+
+从公众号、论坛、旧 CMS 迁移过来的文章，十篇里有八篇没有 Markdown 标题结构。大多数目录组件遇到这种文章只会显示“暂无目录”——三千字的长文，读者翻到底都不知道自己在哪。
+
+SilentXx SmartToc 用**五级降级链**解决这个问题：
+
+```
+标题树 → AI 语义章节 → 伪标题识别 → 段落导航 → “暂无目录”
 ```
 
+它已经在 166 个标签、数百篇长文上跑了一年多。核心承诺只有一句：**AI 目录只输出到侧边栏，文章正文一个字都不改。**
+
+### 2. 双语是一套内容模型，不是两份拷贝
+
+`/` 中文、`/en/` 英文，共用同一套布局、组件和样式；文章按 `lang` 字段分流，英文内容放在 `src/content/blog/en/`。不是复制一个站点改颜色。
+
+### 3. SEO 是基础设施，不是插件
+
+每页自带 `title / description / canonical / Open Graph / Twitter Card / JSON-LD`；全站自动生成中英双语 RSS 与 Sitemap；构建期产出搜索索引。没有“上线后再装个 SEO 插件”这一步。
+
+### 4. 视觉细节是真的做了
+
+亮/暗双主题、黑胶音乐播放器、Obsidian 风格力导向标签图谱、移动端抽屉菜单、悬浮工具栏、文章卡片翻转效果。它们不是截图里的装饰，是仓库里的组件。
+
+### 5. 它背后是一整套内容系统
+
+这个主题不是一个孤立的皮肤。它长在一个真实的内容生产系统上：写作室、阅读台、知识图谱、自建统计、AI Companion、星云指挥中心。你不需要全部，但可以按需取用——见下方「生态矩阵」。
+
 ---
 
-## 📋 环境要求 / Requirements
+## 🖼️ 界面
 
-- Node.js >= 22（本地开发建议 LTS）
-- pnpm >= 10.x
+| 亮色首页 | 暗色首页 |
+| --- | --- |
+| ![亮色](docs/screenshots/home-light.webp) | ![暗色](docs/screenshots/home-dark.webp) |
+
+| 文章页 + 五级智能目录 | 写作室（生态示例） |
+| --- | --- |
+| ![智能目录](docs/screenshots/article-smart-toc.webp) | ![写作室](docs/screenshots/writing-studio.webp) |
+
+<p align="center">
+  <img src="docs/screenshots/mobile.webp" width="300" alt="移动端" />
+  <br />
+  <sub>移动端：抽屉菜单 + 单列卡片 + 底部导航</sub>
+</p>
+
+> 截图来自生产站 silentxx.com，不是设计稿。写作室截图是公开演示模式（`/studio`），内容只存在浏览器本地。
 
 ---
 
-## 🔧 环境变量 / Environment Variables
+## 🚀 30 秒跑起来
 
-| 变量                   | 用途                                          |
-| ---------------------- | --------------------------------------------- |
-| `PUBLIC_COMPANION_API` | AI 助手后端地址（可选，不配置则聊天组件隐藏） |
-
----
-
-## 🛠️ 开发命令 / Development Commands
+**环境**：Node.js ≥ 22、pnpm ≥ 10。推荐 Node 24 LTS。
 
 ```bash
-pnpm dev              # 启动开发服务器（localhost:4321）
-pnpm build            # 静态构建（输出到 dist/）
-pnpm preview          # 预览构建结果
-```
-
----
-
-## 🔧 安装部署 / Installation & Deployment
-
-```bash
-# 1. 克隆项目
 git clone https://github.com/AheheXx1982/silentxx-astro-theme.git
 cd silentxx-astro-theme
-
-# 2. 安装依赖
 pnpm install
-
-# 3. 启动开发服务器
-pnpm dev
-
-# 4. 构建生产版本
-pnpm build
-
-# 5. 预览构建结果
-pnpm preview
+pnpm dev          # http://localhost:4321
+pnpm build        # 静态构建到 dist/
+pnpm preview      # 预览构建结果
 ```
 
-**部署**：直接推 Vercel / Netlify / Cloudflare Pages，零配置。
+构建验证：**64 个页面，约 8 秒**（2026-11-29，Node 24 / pnpm 10.18）。
 
+### 第一次改这 4 个地方
+
+| 文件 | 改什么 |
+| --- | --- |
+| `src/constants/site-config.ts` | 站名、副标题、作者、域名、导航、社交链接、头像 |
+| `src/constants/i18n.ts` | 中英文案、SEO 标题/描述/关键词、首页推荐分类 |
+| `src/content/blog/` | 文章（中文根目录，英文放 `en/`） |
+| `_config.yml` | 分类名 → 英文路由标识的映射 |
+
+可选：复制 `.env.example` 为 `.env`，按需开启 AI 助手和统计（见下方「环境变量」）。
+
+### 文章 frontmatter
+
+```yaml
 ---
-
-## 📑 智能目录 / Smart TOC
-
-> 这是这个主题的灵魂，值得单独一章。
-
-### 为什么需要它
-
-从公众号、论坛、旧 CMS 迁移过来的文章，大多没有 Markdown 标题结构。传统目录组件只能甩给你一句"暂无目录"——三千字的长文，读者翻到底都不知道自己读到哪里。
-
-### 五级降级链
-
+title: '我的第一篇文章'
+slug: 'my-first-post'
+description: '一句话摘要，会用于 SEO 与列表卡片。'
+date: 2026-11-29
+updated: 2026-11-29
+tags: ['Astro', '写作']
+categories: ['新手入门']
+lang: 'zh'
+cover: '/img/cover.webp'
+---
 ```
-标题树  →  AI 语义章节  →  伪标题识别  →  段落导航  →  "暂无目录"
+
+英文文章放到 `src/content/blog/en/`，`lang: 'en'`。分类的中文名到英文路由映射在 `_config.yml`。
+
+### 环境变量
+
+| 变量 | 用途 | 必填 |
+| --- | --- | --- |
+| `PUBLIC_COMPANION_API` | AI 助手后端地址；不配则 ChatWidget 自动隐藏 | 否 |
+| `PUBLIC_UMAMI_ID` | Umami 站点 ID；不配则完全不加载统计脚本 | 否 |
+| `PUBLIC_UMAMI_ENDPOINT` | Umami 脚本地址，默认取 `siteConfig.site` | 否 |
+| `PUBLIC_UMAMI_HOST` | Umami 上报地址，默认取 `siteConfig.site` | 否 |
+
+> 统计是 **opt-in** 的。从 v1.1.0 起，仓库不再把作者的 Umami ID 硬编码进构建；fork 不会把访客数据送到 silentxx.com。
+
+---
+
+## 🧩 核心能力一览
+
+| 能力 | 实现 | 关键文件 |
+| --- | --- | --- |
+| 📑 五级智能目录 | 标题树 / AI 章节 / 伪标题 / 段落 / 兜底 | `src/components/layout/SilentXxSmartToc.tsx` |
+| 🌐 中英双语 | Astro i18n 路由 + `lang` 字段 | `astro.config.mjs`、`src/lib/i18n.ts` |
+| 🎨 亮暗双主题 | CSS 变量 + Tailwind 4 | `src/styles/` |
+| 🗺️ 标签知识图谱 | SVG 力导向、缩放/拖拽/呼吸动效 | `src/pages/tags/index.astro` |
+| 🔎 搜索索引 | 构建期生成 `/data/search-index.json` | `src/pages/data/search-index.json.ts` |
+| 📰 RSS + Sitemap | 中英双语 Feed + 全站 Sitemap | `src/pages/rss.xml.ts`、`src/pages/en/rss.xml.ts`、`src/pages/sitemap-index.xml.ts` |
+| 🤖 AI 助手接入位 | ChatWidget + 可选 Companion API | `src/components/companion/ChatWidget.tsx` |
+| 🎵 音乐播放器 | 黑胶悬浮播放器、拖拽吸附 | `src/components/music/GlobalMusicPlayer.astro` |
+| 🏷️ 分类与标签 | 分类映射 + 标签页 + 共现图 | `src/pages/categories/`、`src/pages/tags/` |
+| 📱 响应式 | 移动端抽屉菜单、单列卡片、底部导航 | `src/components/layout/MobileDrawer.astro` |
+| 🧱 shadcn/ui | Radix + Tailwind 组件 | `src/components/ui/` |
+| 🖼️ 封面系统 | 分类映射 + 首图提取 + 默认池 | `src/lib/cover.ts` |
+
+### 关于「AI 目录」
+
+SmartToc 的 AI 模式**不在浏览器里调用大模型**。它读取构建期生成的静态 JSON：
+
+```json
+{
+  "sections": [
+    { "title": "一、先把三笔账算出来", "anchor": "一先把三笔账算出来" },
+    { "title": "二、安全边际不是跌了再卖", "anchor": "二安全边际不是跌了再卖" }
+  ]
+}
 ```
 
-| 级别 | 模式 | 什么时候生效 |
-| ---- | ---- | ------------ |
-| 1 | **标题树** | 文章有标准 `##`/`###` 标题，层级缩进 + 自动编号 + 滚动高亮 |
-| 2 | **AI 语义章节** | 无标题但有 `public/toc-data/<slug>.json` 数据，AI 按语义聚类生成精炼章节 |
-| 3 | **伪标题识别** | 作者用普通短句当小标题（如「活在当下的真谛」），自动识别 |
-| 4 | **段落导航** | 最终兜底，每段一个锚点，保证长文始终有导航 |
-| 5 | **暂无目录** | 短文不强行生成，保持干净 |
+文件放在 `public/toc-data/<slug>.json`。没有 API Key、没有运行时费用、没有隐私风险；AI 只负责“给没有标题的文章起章节名”，渲染仍然是静态的。
 
-**关键承诺：AI 目录只输出到侧边栏，文章内容一字不改。**
+独立组件已发布到 npm：[`silentxx-smart-toc`](https://www.npmjs.com/package/silentxx-smart-toc)（[独立仓库](https://github.com/AheheXx1982/silentxx-smart-toc)）。
 
-组件也独立发布在 npm：[`silentxx-smart-toc`](https://www.npmjs.com/package/silentxx-smart-toc)（[独立仓库](https://github.com/AheheXx1982/silentxx-smart-toc)），任何 Astro 项目都能用。
+```bash
+pnpm add silentxx-smart-toc
+```
+
+```astro
+---
+import { SilentXxSmartToc } from 'silentxx-smart-toc';
+---
+<SilentXxSmartToc client:load />
+```
 
 ---
 
-## 🖼️ 图片规范 / Image Guidelines
+## 🏗️ 项目结构
 
-- **格式统一**：全站图片统一为 `.webp` 格式
-- **宽度统一**：封面图 1080px 宽（1080×466 封面比例 2.32:1）
-- **封面系统**：`src/lib/cover.ts` 管理分类→图片映射，支持默认封面池 + 分类特定封面 + 文章正文首图提取
-- **图片目录**：`public/img/`（站点资源）、`public/images/posts/`（文章配图）
+```text
+silentxx-astro-theme/
+├── src/
+│   ├── components/
+│   │   ├── layout/        # Header/Footer/SmartToc/SEOHead/移动抽屉
+│   │   ├── post/          # 文章卡片/列表/分页/系列导航
+│   │   ├── companion/     # AI 助手 ChatWidget
+│   │   ├── music/         # 黑胶播放器
+│   │   ├── trading/       # 交易复盘卡（站点专属）
+│   │   └── ui/            # shadcn/ui 基础组件
+│   ├── constants/         # site-config / i18n / category / router
+│   ├── content/blog/      # 文章（en/ 为英文）
+│   ├── layouts/           # Layout / TwoColumn / Personal / About
+│   ├── lib/               # content / cover / i18n / route / trading
+│   ├── pages/             # 路由（主题页 + 站点专属页）
+│   └── styles/            # 全局样式与主题变量
+├── public/                # 图片、字体、音频、静态脚本
+├── docs/                  # 技术文档 / 系统矩阵 / 来时路 / SEO
+├── _config.yml            # 分类映射
+├── astro.config.mjs       # Astro 7 配置
+└── package.json
+```
+
+### 复用指南：哪些能直接拿，哪些要删
+
+| 目录 / 文件 | 状态 | 说明 |
+| --- | --- | --- |
+| `src/components/layout/`、`src/components/post/`、`src/components/ui/` | ✅ 直接复用 | 主题骨架 |
+| `src/components/layout/SilentXxSmartToc.tsx` | ✅ 直接复用 | 也可用 npm 包 |
+| `src/lib/`、`src/styles/`、`src/layouts/` | ✅ 直接复用 | 内容/封面/i18n/布局 |
+| `src/pages/article/`、`articles/`、`categories/`、`tags/`、`archives/` | ✅ 直接复用 | 博客核心路由 |
+| `src/pages/index.astro`、`about.md`、`blog.astro` | 🟡 改成自己的 | 首页结构与个人介绍 |
+| `src/pages/courses/`、`tools/`、`trading-*.astro`、`cashflow-system.astro`、`premium-course.astro`、`greeks-calculator.astro` | 🔴 站点专属 | 期权站点页面，不需要就删 |
+| `src/pages/cake/`、`resources/`、`personal/`、`lollipop-demo.astro`、`music.astro`、`illusionary-thoughts.md`、`investment.md` | 🔴 站点专属 | 作者的个人项目/演示页 |
+| `src/components/trading/`、`src/content.config.ts` 里的 `trade` schema | 🔴 站点专属 | 交易复盘数据模型 |
+| `package.json` 里的 `sync-dsa` / `gen-trades` / `gen-tools` / `war-room` 脚本 | 🔴 站点专属 | 依赖作者本地的 DSA 流水线，主题用户不需要 |
+
+> 这正是 v1.2 要解决的：把 🔴 抽到 `examples/`，让根目录只剩 ✅。
 
 ---
 
-## 📈 更新日志 / Changelog
+## 🌱 生态矩阵：这套主题背后还有什么
 
-🎯 **当前版本: v1.0.0 (2026-08-30)**
+主题只是入口。SilentXx 的生产站在它上面长出了一整套内容系统。**下面这些系统不在本仓库里**，列出来是为了让你知道“这套主题可以长到什么程度”，也方便按需取用。
 
-### v1.0.0 — 开源发布 / Open Source Release
+| 系统 | 它做什么 | 与本主题的关系 | 入口 |
+| --- | --- | --- | --- |
+| **SmartToc** | 五级智能目录组件 | 主题内置，也独立发 npm | [npm](https://www.npmjs.com/package/silentxx-smart-toc) · [repo](https://github.com/AheheXx1982/silentxx-smart-toc) |
+| **写作室** (`wrs-api`) | 云端草稿（GitHub Gist）、Markdown 双栏预览、一键发布到静态站（GitHub API 单次原子提交）、发布状态轮询 | 主题的 `/admin/editor` 对接它；后端是独立 Vercel 项目 | [公开演示 `/studio`](https://silentxx.com/studio)（只读、无 token） |
+| **阅读台** | 站内文章逐段批注、阅读进度、书架、与 Obsidian 笔记/图谱联动、AI 整理 | 挂在主题的文章页上；数据走独立 engage API | 私有（管理员） |
+| **统一知识图谱** | 一套 ForceGraph 引擎，支持三态鼠标、触屏、放射布局、弹窗 | 主题的 `/tags` 与标签弹窗 | [标签页](https://silentxx.com/tags) |
+| **星云 NEBULA / SCORPION** | Canvas 3D 指挥中心：12 星系、转场、BGM、实盘数据映射 | 独立系统，不依赖主题；作为站点的一个入口 | [演示 `/x`](https://silentxx.com/x) |
+| **自建统计** | Cloudflare Worker + D1，同源反代 `/stat`，两站分开统计 | 主题布局里一行埋点即可接入 | 私有看板 |
+| **AI Companion** | 带长期记忆的站内 AI 助手（Vercel + Gist） | 主题的 ChatWidget 填 `PUBLIC_COMPANION_API` 即启用 | 私有/可替换 |
+| **超级终端** | 本地 pywebview 桌面端 + 网页版，持仓/情报/作战室/系统体检 | 与主题共用数据，不是主题的一部分 | 私有 |
+| **DSA 情报流** | Python 流水线：观察池 → 技术面 + 期权链 + 新闻 → 评分 → JSON | 主题的交易页卡片消费它的产物 | 私有 |
+| **推送桥** | GitHub/Vercel 事件 → Telegram | 与主题无关，但同属站点基础设施 | 私有 |
 
-- ✅ **主题开源**：从 SilentXx 生产站脱敏沉淀，剥离全部私人内容（个人文章/交易数据/私有页面），保留完整主题能力
-- ✅ **智能目录**：内置 SilentXx SmartToc（五级降级链），无需额外配置
-- ✅ **双语示例**：中英文 demo 文章 + 双语路由演示
-- ✅ **构建验证**：pnpm install + astro build 全流程通过
+> **边界**：这个仓库开源的是「主题」。写作室后端、Companion、统计 Worker、DSA、星云都是独立系统，各有自己的仓库/部署/密钥，不随主题一起开源。README 里提到它们，是交代生态，不是承诺 clone 即得。
 
 ---
 
-## 🙏 致谢 / Thanks
+## 🧭 来时路
 
-### 核心灵感 / Inspiration
+一个系统最容易丢的不是代码，是“为什么当初这么做”。所以这个仓库从 v1.1.0 起保留一份时间线：
 
-- [师傅👩🏻余弦の博客](https://space.cosine.ren/)
-- [太师傅🧔🏻‍♀️Hexo Shoka](https://github.com/amehime/hexo-theme-shoka)
+| 时间 | 发生了什么 |
+| --- | --- |
+| 2025-08-29 | 生产站第一行代码（Shoka / 余弦主题血脉） |
+| 2026-08-02 | Astro 5.18 → 7.1 大升级（content loader、`id` 替代 `slug`、Tailwind 4） |
+| 2026-08-30 | 主题从生产站脱敏，v1.0.0 开源 |
+| 2026-10-13 | 品牌标语与分类体系同步 |
+| 2026-11-07 | 三区分治：`/admin` 后台、`/private` 私人频道、`/account` 会员中心 |
+| 2026-11-09 | 自建统计上线（Cloudflare Worker + D1） |
+| 2026-11-12 | GSC 流量基线 + 90 天 Umami 对账 |
+| 2026-11-23 | 星云数据计龄改为交易时段口径 |
+| 2026-11-24 | 统一图谱引擎 v1.2（放射圆环 / 单击打开） |
+| 2026-11-27 | 写作室一键发布链路稳定产出 |
+| 2026-11-29 | 阅读台批注 + 主题文档体系 v1.1.0 |
 
-### 技术支持 / Tech Support
+完整版（含提交号、踩坑与决策）见 **[docs/来时路.md](docs/来时路.md)**。
 
-- [Astro](https://astro.build/) • [Vercel](https://vercel.com/) • [shadcn/ui](https://ui.shadcn.com/) • [Tailwind CSS](https://tailwindcss.com/)
+---
 
-让我们一起构建更好的技术社区！ / Let's build a better tech community together!
+## 🗺️ Roadmap
 
-_Made with ❤️ by SilentXx_
-_Copyright © 2020-2026 SilentXx. All rights reserved._
+| 版本 | 目标 | 状态 |
+| --- | --- | --- |
+| **v1.1.0** | 文档体系、截图、SEO 元数据、统计 opt-in、来时路 | ✅ 2026-11-29 |
+| **v1.2.0** | 抽出纯主题：移除站点专属页，提供 `examples/minimal` 与迁移清单 | 🚧 下一步 |
+| **v1.3.0** | 配置 schema 化 + `create-silentxx-theme` CLI + 主题选项（字体/配色/首页布局） | 📋 计划 |
+| **v2.0.0** | 多语言扩展（日/繁）、CMS 适配层（Notion/Contentful）、主题市场分发 | 💡 想法 |
+
+想要哪个先做，去 [Issues](https://github.com/AheheXx1982/silentxx-astro-theme/issues) 说一声。有人用，优先级就会变。
+
+---
+
+## ❓ FAQ
+
+**Q：这是 Astro 几？Node 要多少？**
+Astro 7.1.x、React 19、Tailwind CSS 4、TypeScript 5.9。Node ≥ 22，推荐 24 LTS；pnpm 10。
+
+**Q：可以直接 `git clone` 当自己的博客吗？**
+可以跑，但会得到作者的品牌、导航和一堆站点专属页。按「复用指南」删改，或者等 v1.2 的 `examples/minimal`。
+
+**Q：SmartToc 会调用 OpenAI/Claude 吗？**
+不会。AI 只参与“离线生成章节标题 JSON”，运行时是纯静态读取。没有 Key、没有请求、没有费用。
+
+**Q：双语内容必须一一对应吗？**
+不必须。`lang` 字段决定路由；英文可以少一些。但建议成对维护，避免英文站出现中文残留（这个坑我们踩过）。
+
+**Q：必须用 Vercel 吗？**
+不。`output: 'static'`，构建产物可以扔到 Netlify、Cloudflare Pages、GitHub Pages 或任何静态托管。Vercel 只是生产站的选择。
+
+**Q：统计和 AI 助手是强制的吗？**
+不是。统计不配 `PUBLIC_UMAMI_ID` 就不加载；AI 助手不配 `PUBLIC_COMPANION_API` 就自动隐藏。
+
+**Q：可以商用吗？**
+代码 MIT。但 `public/img/` 里的品牌头像/封面、`src/content/blog/` 的示例文字属于 SilentXx，二次分发请替换成自己的素材。详见 [LICENSE](LICENSE) 与下方「授权」。
+
+---
+
+## 📚 文档索引
+
+| 文档 | 内容 |
+| --- | --- |
+| [docs/技术文档.md](docs/技术文档.md) | 架构、关键实现、Astro 7 升级记录、踩坑、恢复 |
+| [docs/系统矩阵.md](docs/系统矩阵.md) | 主题与写作室/阅读台/星云/统计/Companion 的接口与边界 |
+| [docs/来时路.md](docs/来时路.md) | 从 Shoka 到今天的完整时间线（含提交号） |
+| [docs/SEO.md](docs/SEO.md) | GitHub 可发现性审计、关键词地图、站点 SEO 清单、分发计划 |
+| [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 提 Issue / PR 的正确姿势 |
+
+---
+
+## 🤝 参与
+
+- 发现 bug：提 [Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)，附上复现步骤、Node/pnpm 版本、报错截图。
+- 想加功能：先开 Issue 聊清楚场景，再动手。这个仓库是个人生产主题，维护带宽有限，但**真实的使用场景**会优先。
+- 想帮忙抽纯模板：v1.2 的迁移清单在 [docs/技术文档.md](docs/技术文档.md) 第 7 节，欢迎认领。
+
+---
+
+## 🙏 致谢
+
+血脉这件事，得认：
+
+- [余弦の博客](https://space.cosine.ren/) —— 师傅。这个主题的布局与气质从她那里出发。
+- [Hexo Shoka](https://github.com/amehime/hexo-theme-shoka) —— 太师傅。Shoka 的设计语言影响了很多后来的 Astro 复刻。
+- [Astro](https://astro.build/) · [Tailwind CSS](https://tailwindcss.com/) · [shadcn/ui](https://ui.shadcn.com/) · [React](https://react.dev/) · [Vercel](https://vercel.com/)
+
+---
+
+## 📄 授权
+
+- **代码**：MIT，见 [LICENSE](LICENSE)。
+- **示例文章与品牌素材**：`src/content/blog/` 下的示例文字、`public/img/` 中的头像/封面/标识归 SilentXx 所有，仅供演示。二次分发或商用请替换为自己的内容与素材。
+- **第三方依赖**：各自遵循其原始许可证。
+
+---
+
+<p align="center">
+  <sub>Made with ❤️ by <a href="https://silentxx.com">SilentXx</a> · 2025–2026</sub><br />
+  <sub>如果一个目录组件能让你少改一次文章结构，这个仓库就值了。</sub>
+</p>
