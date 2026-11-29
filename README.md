@@ -19,50 +19,82 @@
 
 ---
 
-## 👀 先说清楚：这是什么，不是什么
+## 🔧 技术实力：五个工程难点，和它们怎么被解决
 
-这个仓库很容易被误解成“clone 下来就能开博客的脚手架”。它不是。先把边界说清楚，省得彼此浪费时间。
+这不是一套“换皮主题”。下面几件事，放到真实内容站上都不轻松。
+
+### 1. Astro 5.18 → 7.1：一次差点让全站文章 404 的升级
+
+Astro 7 不是改个版本号。内容集合的主键从 `slug` 变成 `id`，`render()` 从 entry 方法变成 `import { render } from 'astro:content'`，`ClientRouter` 的 API 也变了；Tailwind 4.0.x 与 Astro 7 内置的 Vite 8 不兼容。升级时逐项处理了：
+
+- `slug` → `id`：`getSortedPosts` 里统一归一化，否则所有 `/article/<slug>` 直接 404；
+- 用官方 `render(entry)`，不手写 markdown-it，保留 rehype 锚点与 Shiki 高亮；
+- 移除 `ClientRouter`，修复“URL 不变、刷新回首页、链接失效”；
+- Tailwind 升到 4.3.x + `@tailwindcss/vite`；
+- `z.enum()` + `default()` 被 schema 拒绝，`lang` 改为 `z.string().optional()`。
+
+结果：59 页构建通过，中英文文章、标签、RSS、Sitemap 全量回归。
+
+### 2. 五级智能目录：让没有标题的文章也有导航
+
+从公众号、论坛、旧 CMS 迁移过来的文章，十篇里有八篇没有 Markdown 标题结构。大多数目录组件只会显示“暂无目录”。SmartToc 用五级降级解决：
+
+```
+标题树 → AI 语义章节 → 伪标题识别 → 段落导航 → 不显示
+```
+
+工程细节：
+
+- 中文锚点保留汉字：`[^\w\u4e00-\u9fa5\s-]`，不会退化成 `heading-0`；
+- `IntersectionObserver` 滚动高亮 + 手风琴树，不修改正文 DOM；
+- 伪标题识别有长度/数量阈值，段落导航有最短字数，短文不强行生成；
+- AI 只在构建期生成 `sections[]` JSON，运行时零请求、零 Key、零费用。
+
+### 3. 双语是一套内容模型，不是两份拷贝
+
+- 一套 content collection，`lang` 字段分流；`/` 与 `/en/` 共用布局、组件和样式；
+- 每页独立 `canonical / OG / Twitter Card / JSON-LD`；RSS 与 Sitemap 双语生成；
+- 构建期产出搜索索引，供站内 AI 助手做本地检索；
+- 已知缺口：`hreflang` 还没做——需要先有中英路由配对清单，不能把用户指向 404。
+
+### 4. 静态站的“一键发布”链路
+
+写作室把“静态站发布”做成了一条完整链路：
+
+```
+Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → commit status 轮询 → 回报发布结果
+```
+
+没有数据库、没有 CMS、没有常驻服务；发布仍然是一次 git 提交 + 一次构建。这是“静态站也能有顺手写作后台”的工程解法。
+
+### 5. 视觉层也是工程
+
+亮/暗主题由 CSS 变量驱动；黑胶播放器、力导向标签图谱、移动端抽屉、悬浮工具栏都是独立组件。你看到的截图不是设计稿，是组件在真实内容上的渲染结果。
+
+### 工程数据
+
+| 项 | 数值 |
+| --- | --- |
+| 框架 | Astro 7.1.6 |
+| UI / 样式 / 类型 | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
+| 构建 | 59 页 / 约 6.5 秒（Node 24 · pnpm 10.18） |
+| 运行时 AI 依赖 | 0（SmartToc 读静态 JSON；ChatWidget 可选） |
+| 第三方统计 | opt-in；不配 ID 不加载 |
+| 双语路由 | `/` 中文 · `/en/` 英文 |
+| 智能目录 | 5 级降级 |
+
+---
+
+## 👀 边界：它现在还不是零配置模板
 
 | | |
 | --- | --- |
 | ✅ **它是什么** | 一套从日更生产站沉淀下来的 **Astro 主题实现**：布局、组件、双语路由、智能目录、图谱、SEO、RSS/Sitemap 都是真实在跑的代码，不是 demo 拼图。 |
 | ✅ **适合谁** | 想把 Astro 博客做得“有细节”的开发者；需要中文排版、双语、长文目录、知识图谱的内容创作者；想二次开发一套内容站底座的人。 |
-| ⚠️ **它现在还不是** | 一个零配置、`create astro` 式的纯模板。仓库里仍带着作者站点的展示页（课程、工具、交易、蛋糕等），个人品牌配置也是写死的。**直接部署会得到“寂静猎手”的站点，不是你的。** |
+| ⚠️ **现在还不是** | 一个零配置、`create astro` 式的纯模板。仓库里仍带着作者站点的展示页（课程、工具、交易等），个人品牌配置也是写死的。**直接部署会得到“寂静猎手”的站点，不是你的。** |
 | 🎯 **v1.2 要做的** | 把这些站点专属页抽出去，留下一个 `examples/minimal` 纯主题目录；再补一份“删哪些、改哪些”的迁移脚本。在那之前，请按下方「复用指南」手动裁剪。 |
 
 **一句话**：把它当成一套**可以拆的、经过实战检验的主题零件库**，而不是一个开箱即用的成品。这样你会用得很舒服。
-
----
-
-## ✨ 为什么值得看
-
-### 1. 智能目录不是“暂无目录”
-
-从公众号、论坛、旧 CMS 迁移过来的文章，十篇里有八篇没有 Markdown 标题结构。大多数目录组件遇到这种文章只会显示“暂无目录”——三千字的长文，读者翻到底都不知道自己在哪。
-
-SilentXx SmartToc 用**五级降级链**解决这个问题：
-
-```
-标题树 → AI 语义章节 → 伪标题识别 → 段落导航 → “暂无目录”
-```
-
-它已经在 166 个标签、数百篇长文上跑了一年多。核心承诺只有一句：**AI 目录只输出到侧边栏，文章正文一个字都不改。**
-
-### 2. 双语是一套内容模型，不是两份拷贝
-
-`/` 中文、`/en/` 英文，共用同一套布局、组件和样式；文章按 `lang` 字段分流，英文内容放在 `src/content/blog/en/`。不是复制一个站点改颜色。
-
-### 3. SEO 是基础设施，不是插件
-
-每页自带 `title / description / canonical / Open Graph / Twitter Card / JSON-LD`；全站自动生成中英双语 RSS 与 Sitemap；构建期产出搜索索引。没有“上线后再装个 SEO 插件”这一步。
-
-### 4. 视觉细节是真的做了
-
-亮/暗双主题、黑胶音乐播放器、Obsidian 风格力导向标签图谱、移动端抽屉菜单、悬浮工具栏、文章卡片翻转效果。它们不是截图里的装饰，是仓库里的组件。
-
-### 5. 它背后是一整套内容系统
-
-这个主题不是一个孤立的皮肤。它长在一个真实的内容生产系统上：写作室、阅读台、知识图谱、自建统计、AI Companion、星云指挥中心。你不需要全部，但可以按需取用——见下方「生态矩阵」。
 
 ---
 
@@ -225,7 +257,7 @@ silentxx-astro-theme/
 | `src/pages/article/`、`articles/`、`categories/`、`tags/`、`archives/` | ✅ 直接复用 | 博客核心路由 |
 | `src/pages/index.astro`、`about.md`、`blog.astro` | 🟡 改成自己的 | 首页结构与个人介绍 |
 | `src/pages/courses/`、`tools/`、`trading-*.astro`、`cashflow-system.astro`、`premium-course.astro`、`greeks-calculator.astro` | 🔴 站点专属 | 期权站点页面，不需要就删 |
-| `src/pages/cake/`、`resources/`、`personal/`、`lollipop-demo.astro`、`music.astro`、`illusionary-thoughts.md`、`investment.md` | 🔴 站点专属 | 作者的个人项目/演示页 |
+| `src/pages/resources/`、`personal/`、`lollipop-demo.astro`、`music.astro`、`illusionary-thoughts.md`、`investment.md` | 🔴 站点专属 | 作者的个人项目/演示页 |
 | `src/components/trading/`、`src/content.config.ts` 里的 `trade` schema | 🔴 站点专属 | 交易复盘数据模型 |
 | `package.json` 里的 `sync-dsa` / `gen-trades` / `gen-tools` / `war-room` 脚本 | 🔴 站点专属 | 依赖作者本地的 DSA 流水线，主题用户不需要 |
 

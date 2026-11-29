@@ -50,7 +50,7 @@
 
 这是最致命的一层。仓库自称“主题”，但实际是**作者生产站的快照**：
 
-- 64 个页面里，课程、工具、交易、蛋糕、个人页都是站点专属；
+- 64 个页面里，课程、工具、交易、个人页都是站点专属；
 - `site-config.ts` 写死“寂静猎手”、silentxx.com、作者导航；
 - `astro.config.mjs` 写死作者的 Umami ID（v1.1.0 已改为 opt-in）；
 - `package.json` 的 `sync-dsa` / `gen-trades` / `gen-tools` 依赖作者本地的 `../daily_stock_analysis`；

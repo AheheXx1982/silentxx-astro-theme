@@ -19,50 +19,82 @@
 
 ---
 
-## 👀 What this is — and what it is not
+## 🔧 Engineering: five hard problems, and how they were solved
 
-This repository is easy to mistake for a “clone it and start blogging” starter. It is not. Let's set the boundary first.
+This is not a reskinned theme. Each of these is real work on a content site.
+
+### 1. Astro 5.18 → 7.1: an upgrade that almost 404'd every article
+
+Astro 7 is not a version bump. The content collection key changed from `slug` to `id`, `render()` moved to `import { render } from 'astro:content'`, and the `ClientRouter` API changed. Tailwind 4.0.x is incompatible with Astro 7's Vite 8. The upgrade handled:
+
+- `slug` → `id`: normalize in `getSortedPosts`, or every `/article/<slug>` route 404s;
+- use the official `render(entry)`, not a hand-rolled markdown-it pipeline, to keep rehype anchors and Shiki highlighting;
+- remove `ClientRouter` to fix "URL never changes / refresh returns home / links break";
+- move to Tailwind 4.3.x + `@tailwindcss/vite`;
+- `z.enum()` + `default()` is rejected by the schema; `lang` becomes `z.string().optional()`.
+
+Result: 59 pages build cleanly, with Chinese/English articles, tags, RSS, and Sitemap verified.
+
+### 2. A 5-level TOC that works on heading-less articles
+
+Most articles migrated from WeChat, forums, or legacy CMSs have no Markdown heading structure. A conventional TOC component just says "No table of contents." SmartToc falls back through five levels:
+
+```
+Heading tree → AI semantic sections → pseudo-heading detection → paragraph navigation → hidden
+```
+
+Engineering details:
+
+- Chinese anchors keep Han characters: `[^\w\u4e00-\u9fa5\s-]`, so they never degrade to `heading-0`;
+- `IntersectionObserver` scroll highlighting + accordion tree, without mutating the article DOM;
+- pseudo-heading detection has length/count thresholds; paragraph navigation has a minimum character count; short posts do not get a forced TOC;
+- AI only generates a `sections[]` JSON at build time: zero runtime requests, zero keys, zero cost.
+
+### 3. Bilingual is one content model, not two copies
+
+- One content collection, routed by a `lang` field; `/` and `/en/` share layouts, components, and styles;
+- per-page `canonical / OG / Twitter Card / JSON-LD`; bilingual RSS and Sitemap;
+- a build-time search index for the in-site AI assistant;
+- known gap: `hreflang` is not implemented yet — it needs a zh/en route-pairing list first, otherwise it points users at 404s.
+
+### 4. One-click publishing for a static site
+
+The writing studio turns static-site publishing into a complete chain:
+
+```
+Gist draft → single atomic GitHub Git Data API commit → Vercel build → commit-status polling → result
+```
+
+No database, no CMS, no always-on service. Publishing is still one git commit + one build. That is the engineering answer to "a static site can still have a comfortable writing backend."
+
+### 5. The visual layer is engineering too
+
+Light/dark themes are driven by CSS variables; the vinyl player, force-directed tag graph, mobile drawer, and floating dock are separate components. The screenshots are not design mockups — they are those components rendering real content.
+
+### Engineering facts
+
+| Item | Value |
+| --- | --- |
+| Framework | Astro 7.1.6 |
+| UI / styling / types | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
+| Build | 59 pages / ~6.5s (Node 24 · pnpm 10.18) |
+| Runtime AI dependency | 0 (SmartToc reads static JSON; ChatWidget is optional) |
+| Third-party analytics | opt-in; no ID, no script |
+| Bilingual routes | `/` Chinese · `/en/` English |
+| Smart TOC | 5 fallback levels |
+
+---
+
+## 👀 Boundary: it is not a zero-config template yet
 
 | | |
 | --- | --- |
 | ✅ **What it is** | A real **Astro theme implementation** distilled from a daily-updated production site: layouts, components, bilingual routing, Smart TOC, knowledge graph, SEO, RSS/Sitemap — all shipping code, not a demo collage. |
 | ✅ **Who it is for** | Developers who want an Astro blog with real detail; creators who need Chinese typography, bilingual content, long-form TOCs, and a knowledge graph; anyone building a content-site foundation. |
-| ⚠️ **What it is not (yet)** | A zero-config, `create astro`-style pure template. The repo still contains the author's site pages (courses, tools, trading, cake, etc.) and hard-coded personal branding. **Deploy it as-is and you get SilentXx's site, not yours.** |
-| 🎯 **What v1.2 will do** | Extract those site-specific pages, add an `examples/minimal` directory, and ship a migration checklist. Until then, use the “Reuse guide” below to trim it manually. |
+| ⚠️ **What it is not (yet)** | A zero-config, `create astro`-style pure template. The repo still contains the author's site pages (courses, tools, trading, etc.) and hard-coded personal branding. **Deploy it as-is and you get SilentXx's site, not yours.** |
+| 🎯 **What v1.2 will do** | Extract those site-specific pages, add an `examples/minimal` directory, and ship a migration checklist. Until then, use the "Reuse guide" below to trim it manually. |
 
 **In one sentence**: treat it as a **disassemblable, battle-tested theme parts bin**, not a finished product. You will enjoy it much more that way.
-
----
-
-## ✨ Why it is worth a look
-
-### 1. The TOC never says “No table of contents”
-
-Most articles migrated from WeChat, forums, or legacy CMSs have no Markdown heading structure. A conventional TOC component shows “No table of contents” — leaving readers lost in a 3,000-word essay.
-
-SilentXx SmartToc solves this with a **five-level fallback chain**:
-
-```
-Heading tree → AI semantic sections → pseudo-heading detection → paragraph navigation → “No TOC”
-```
-
-It has been running on 166 tags and hundreds of long-form posts for over a year. The core promise: **the AI TOC only writes to the sidebar; the article body is never modified.**
-
-### 2. Bilingual is one content model, not two copies
-
-Chinese at `/`, English at `/en/`; both share the same layouts, components, and styles. Posts are routed by a `lang` field, with English content under `src/content/blog/en/`. It is not a duplicated site with a different color.
-
-### 3. SEO is infrastructure, not a plugin
-
-Every page ships `title / description / canonical / Open Graph / Twitter Card / JSON-LD`. The site generates bilingual RSS and a full sitemap. A search index is produced at build time. No “install an SEO plugin after launch” step.
-
-### 4. The visual details are real
-
-Light/dark themes, a vinyl-style music player, an Obsidian-style force-directed tag graph, a mobile drawer, a floating dock, and flip cards. They are components in the repo, not decorations in a screenshot.
-
-### 5. There is a whole content system behind it
-
-The theme is not an isolated skin. It grew on a real content production system: writing studio, reading desk, knowledge graph, first-party analytics, AI Companion, and the Nebula command center. You do not need all of it — take what you need. See “Ecosystem” below.
 
 ---
 
@@ -225,7 +257,7 @@ silentxx-astro-theme/
 | `src/pages/article/`, `articles/`, `categories/`, `tags/`, `archives/` | ✅ Reuse | Core blog routes |
 | `src/pages/index.astro`, `about.md`, `blog.astro` | 🟡 Adapt | Homepage and personal intro |
 | `src/pages/courses/`, `tools/`, `trading-*.astro`, `cashflow-system.astro`, `premium-course.astro`, `greeks-calculator.astro` | 🔴 Site-specific | Options-site pages; delete if unused |
-| `src/pages/cake/`, `resources/`, `personal/`, `lollipop-demo.astro`, `music.astro`, `illusionary-thoughts.md`, `investment.md` | 🔴 Site-specific | Author's projects/demo pages |
+| `src/pages/resources/`, `personal/`, `lollipop-demo.astro`, `music.astro`, `illusionary-thoughts.md`, `investment.md` | 🔴 Site-specific | Author's projects/demo pages |
 | `src/components/trading/`, the `trade` schema in `src/content.config.ts` | 🔴 Site-specific | Trade-review data model |
 | `sync-dsa` / `gen-trades` / `gen-tools` / `war-room` scripts in `package.json` | 🔴 Site-specific | Depend on the author's local DSA pipeline |
 

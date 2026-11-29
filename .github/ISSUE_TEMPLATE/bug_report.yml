@@ -51,7 +51,7 @@ body:
       label: Scope
       options:
         - label: This happens on a core theme page (home/article/tags/categories/archives)
-        - label: This happens on a site-specific page (courses/tools/trading/cake/personal)
+        - label: This happens on a site-specific page (courses/tools/trading/personal)
         - label: I removed the site-specific pages according to the README reuse guide
   - type: checkboxes
     id: privacy
