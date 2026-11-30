@@ -13,7 +13,7 @@
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A522-339933?logo=node.js)](https://nodejs.org/)
 [![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[🌍 在线演示](https://silentxx.com) · [📖 English](README_EN.md) · [📚 文档](#-文档索引) · [🧭 来时路](docs/来时路.md) · [🐛 提 Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
+[🌍 在线演示](https://silentxx.com) · [📖 English](README_EN.md) · [📚 文档](#-文档索引) · [🧭 更新记录](docs/更新记录.md) · [🐛 提 Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
 
 ![SilentXx Astro Theme 亮色首页](docs/screenshots/home-light.webp)
 
@@ -267,7 +267,7 @@ silentxx-astro-theme/
 │   ├── pages/             # 路由（主题页 + 站点专属页）
 │   └── styles/            # 全局样式与主题变量
 ├── public/                # 图片、字体、音频、静态脚本
-├── docs/                  # 技术文档 / 系统矩阵 / 来时路 / SEO
+├── docs/                  # 技术文档 / 系统矩阵 / 更新记录 / SEO
 ├── _config.yml            # 分类映射
 ├── astro.config.mjs       # Astro 7 配置
 └── package.json
@@ -312,9 +312,9 @@ silentxx-astro-theme/
 
 ---
 
-## 🧭 来时路
+## 🧭 更新记录
 
-一个系统最容易丢的不是代码，是“为什么当初这么做”。所以这个仓库从 v1.1.0 起保留一份时间线：
+按时间整理主题与生产站的关键节点：
 
 | 时间 | 发生了什么 |
 | --- | --- |
@@ -329,8 +329,9 @@ silentxx-astro-theme/
 | 2026-11-24 | 统一图谱引擎 v1.2（放射圆环 / 单击打开） |
 | 2026-11-27 | 写作室一键发布链路稳定产出 |
 | 2026-11-29 | 阅读台批注 + 主题文档体系 v1.1.0 |
+| 2026-12-01 | 主题文档增补：核心技术、右侧工具栏、版本迭代叙事 |
 
-完整版（含提交号、踩坑与决策）见 **[docs/来时路.md](docs/来时路.md)**。
+完整版本、提交号与设计取舍见 **[docs/更新记录.md](docs/更新记录.md)**。
 
 ---
 
@@ -338,7 +339,7 @@ silentxx-astro-theme/
 
 | 版本 | 目标 | 状态 |
 | --- | --- | --- |
-| **v1.1.0** | 文档体系、截图、SEO 元数据、统计 opt-in、来时路 | ✅ 2026-11-29 |
+| **v1.1.0** | 文档体系、截图、SEO 元数据、统计 opt-in、更新记录 | ✅ 2026-11-29 |
 | **v1.2.0** | 抽出纯主题：移除站点专属页，提供 `examples/minimal` 与迁移清单 | 🚧 下一步 |
 | **v1.3.0** | 配置 schema 化 + `create-silentxx-theme` CLI + 主题选项（字体/配色/首页布局） | 📋 计划 |
 | **v2.0.0** | 多语言扩展（日/繁）、CMS 适配层（Notion/Contentful）、主题市场分发 | 💡 想法 |
@@ -378,9 +379,9 @@ Astro 7.1.x、React 19、Tailwind CSS 4、TypeScript 5.9。Node ≥ 22，推荐 
 | --- | --- |
 | [docs/技术文档.md](docs/技术文档.md) | 架构、关键实现、Astro 7 升级记录、踩坑、恢复 |
 | [docs/系统矩阵.md](docs/系统矩阵.md) | 主题与写作室/阅读台/星云/统计/Companion 的接口与边界 |
-| [docs/来时路.md](docs/来时路.md) | 从 Shoka 到今天的完整时间线（含提交号） |
+| [docs/更新记录.md](docs/更新记录.md) | 版本节点、关键变更与设计取舍（含提交号） |
 | [docs/SEO.md](docs/SEO.md) | GitHub 可发现性审计、关键词地图、站点 SEO 清单、分发计划 |
-| [CHANGELOG.md](CHANGELOG.md) | 版本更新记录 |
+| [CHANGELOG.md](CHANGELOG.md) | 发布记录（按版本，简短） |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 提 Issue / PR 的正确姿势 |
 
 ---

@@ -18,6 +18,7 @@
 - 校正 README 与文档中的 SmartToc 实现描述：实际是 `scroll` 监听 + `getBoundingClientRect()`（120px 偏移），不是 `IntersectionObserver`。
 - 构建数据校正：Astro 计数约 60 页（59–60）；`dist` 含 404 共 60 个 HTML；本机 warm 6.46s / cold 10.75–12.21s。
 - 文档标注 `pnpm lint-md` 为占位脚本（未内置 `markdownlint-cli2`），避免用户按文档执行失败。
+- 文档结构统一：`docs/更新记录.md` 作为详细更新记录，`CHANGELOG.md` 作为按版本的发布记录；所有公开引用同步。
 
 ### 验证
 
@@ -32,7 +33,7 @@
 ### 变更
 
 - **删除一组站点专属页面**（5 个）及 README / docs / Issue 模板中的所有引用。该目录不进入公开主题仓库。
-- **历史清理**：用 `git-filter-repo` 重写全部 7 个提交，并删除重建同名仓库以清除旧对象；提交号已变化，`docs/来时路.md` 与版本表已同步更新。
+- **历史清理**：用 `git-filter-repo` 重写全部 7 个提交，并删除重建同名仓库以清除旧对象；提交号已变化，`docs/更新记录.md` 与版本表已同步更新。
 - **README 中英双版重写「技术实力」章节**：Astro 7 升级、五级 SmartToc、双语内容模型、静态站发布链路、视觉组件；补充工程数据表。
 - `docs/系统矩阵.md` 系统清单从 14 项收敛为 13 项；`docs/SEO.md`、`docs/技术文档.md`、`CHANGELOG` 同步去除相关条目。
 
@@ -47,10 +48,10 @@
 
 ### 文档
 
-- README 中英双版重写：真实定位（主题零件库，不是零配置模板）、截图、快速开始、配置说明、复用/删除清单、生态矩阵、来时路、Roadmap、FAQ。
+- README 中英双版重写：真实定位（主题零件库，不是零配置模板）、截图、快速开始、配置说明、复用/删除清单、生态矩阵、更新记录、Roadmap、FAQ。
 - 新增 `docs/技术文档.md`：架构、i18n、SmartToc、SEO、Astro 7 升级记录、踩坑、恢复。
 - 新增 `docs/系统矩阵.md`：主题与写作室/阅读台/星云/统计/Companion 的接口与公开/私有边界。
-- 新增 `docs/来时路.md`：从 Shoka / 余弦血脉到 v1.1.0 的时间线与设计取舍。
+- 新增 `docs/更新记录.md`：版本节点、设计取舍与历史记录。
 - 新增 `docs/SEO.md`：GitHub 可发现性审计（真实流量数据）、关键词地图、元数据修复清单、90 天分发计划。
 - 新增 `CONTRIBUTING.md`、`.env.example`。
 

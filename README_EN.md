@@ -11,7 +11,7 @@
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A522-339933?logo=node.js)](https://nodejs.org/)
 [![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[🌍 Live Demo](https://silentxx.com) · [📖 中文](README.md) · [📚 Docs](#-documentation-index) · [🧭 History](docs/来时路.md) · [🐛 Issues](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
+[🌍 Live Demo](https://silentxx.com) · [📖 中文](README.md) · [📚 Docs](#-documentation-index) · [🧭 Updates](docs/更新记录.md) · [🐛 Issues](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
 
 ![SilentXx Astro Theme — light homepage](docs/screenshots/home-light.webp)
 
@@ -310,9 +310,9 @@ The theme is the entry point. The production site grew a full content system on 
 
 ---
 
-## 🧭 History
+## 🧭 Updates
 
-The easiest thing for a system to lose is not code — it is “why we did it this way.” Since v1.1.0 this repo keeps a timeline:
+Key milestones in chronological order:
 
 | Date | What happened |
 | --- | --- |
@@ -327,8 +327,9 @@ The easiest thing for a system to lose is not code — it is “why we did it th
 | 2026-11-24 | Unified graph engine v1.2 (radial ring / single-click open) |
 | 2026-11-27 | Writing-studio publish pipeline stabilizes |
 | 2026-11-29 | Reading-desk annotations + theme docs v1.1.0 |
+| 2026-12-01 | Docs update: core technology, right-side toolbar, iteration narrative |
 
-Full version with commit hashes, pitfalls, and decisions: **[docs/来时路.md](docs/来时路.md)** (Chinese).
+Full version with commit hashes, pitfalls, and design decisions: **[docs/更新记录.md](docs/更新记录.md)** (Chinese).
 
 ---
 
@@ -336,7 +337,7 @@ Full version with commit hashes, pitfalls, and decisions: **[docs/来时路.md](
 
 | Version | Goal | Status |
 | --- | --- | --- |
-| **v1.1.0** | Docs, screenshots, SEO metadata, analytics opt-in, history | ✅ 2026-11-29 |
+| **v1.1.0** | Docs, screenshots, SEO metadata, analytics opt-in, update log | ✅ 2026-11-29 |
 | **v1.2.0** | Extract a pure theme: remove site-specific pages, add `examples/minimal` and a migration checklist | 🚧 Next |
 | **v1.3.0** | Config schema + `create-silentxx-theme` CLI + theme options (fonts/colors/homepage layout) | 📋 Planned |
 | **v2.0.0** | More languages (Japanese/Traditional Chinese), CMS adapters (Notion/Contentful), theme-market distribution | 💡 Idea |
@@ -376,9 +377,9 @@ The code is MIT. Brand assets in `public/img/` and the sample text in `src/conte
 | --- | --- |
 | [docs/技术文档.md](docs/技术文档.md) | Architecture, key implementations, Astro 7 upgrade notes, pitfalls, recovery |
 | [docs/系统矩阵.md](docs/系统矩阵.md) | Interfaces and boundaries between the theme and the writing studio/reading desk/Nebula/analytics/Companion |
-| [docs/来时路.md](docs/来时路.md) | Full timeline from Shoka to today, with commit hashes |
+| [docs/更新记录.md](docs/更新记录.md) | Detailed update record: version nodes, key changes, and design decisions, with commit hashes |
 | [docs/SEO.md](docs/SEO.md) | GitHub discoverability audit, keyword map, site SEO checklist, distribution plan |
-| [CHANGELOG.md](CHANGELOG.md) | Release notes |
+| [CHANGELOG.md](CHANGELOG.md) | Release notes (short, per version) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to file an issue or PR |
 
 ---
