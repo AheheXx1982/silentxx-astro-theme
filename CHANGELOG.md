@@ -6,6 +6,27 @@
 
 ---
 
+## 文档增补 · 2026-12-01（未单独发版，随仓库重建进入 main）
+
+### 变更
+
+- README 中英双版标签升级：写入“历经多个版本迭代与数百项细节优化”，英文对应 “multiple major versions and hundreds of detail-level improvements”。
+- 新增「核心技术，与那些容易被忽略的细节」：右侧目录栏、右下工具栏、无闪烁主题、语言菜单、搜索索引与发布链路。
+- `docs/技术文档.md` 重写：新增核心技术地图、SmartToc 实际滚动实现、HomeSider/SmartToc 右栏、FloatingGroup 工具栏、主题切换、移动端、搜索索引、知识图谱、SEO、可访问性与版本迭代叙事。
+- GitHub About 描述更新为：生产站 15 个月 + 多版本迭代/数百项优化 + 五级目录/知识图谱/构建期搜索索引 + battle-tested。
+- 致谢收敛为「余弦の博客」「Hexo Shoka」两条文字链接，移除解释性长句与额外技术栈行。
+- 校正 README 与文档中的 SmartToc 实现描述：实际是 `scroll` 监听 + `getBoundingClientRect()`（120px 偏移），不是 `IntersectionObserver`。
+- 构建数据校正：Astro 计数约 60 页（59–60）；`dist` 含 404 共 60 个 HTML；本机 warm 6.46s / cold 10.75–12.21s。
+- 文档标注 `pnpm lint-md` 为占位脚本（未内置 `markdownlint-cli2`），避免用户按文档执行失败。
+
+### 验证
+
+- `pnpm build`：约 60 页通过（Astro 计数 59–60；`dist` 60 个 HTML）。
+- 中文/英文首页、文章页、标签页、RSS、Sitemap 均正常生成。
+- README / docs 内链路径本地检查通过。
+
+---
+
 ## v1.1.1 · 2026-11-29 · 移除站点专属页面 + 技术化重写
 
 ### 变更

@@ -1,9 +1,7 @@
 # 🚀 SilentXx Astro Theme
 
-> **An Astro 7 blog theme that has been running in production for 15 months.**
+> **A battle-tested Astro 7 blog theme, refined through multiple major versions and hundreds of detail-level improvements.**
 > 5-level Smart TOC · Chinese/English routing · knowledge graph · build-time search index · SEO out of the box
->
-> _一套在生产站上跑了 15 个月的 Astro 7 博客主题。_
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-7.x-ff5d01?logo=astro)](https://astro.build/)
@@ -33,7 +31,7 @@ Astro 7 is not a version bump. The content collection key changed from `slug` to
 - move to Tailwind 4.3.x + `@tailwindcss/vite`;
 - `z.enum()` + `default()` is rejected by the schema; `lang` becomes `z.string().optional()`.
 
-Result: 59 pages build cleanly, with Chinese/English articles, tags, RSS, and Sitemap verified.
+Result: ~60 pages build cleanly, with Chinese/English articles, tags, RSS, and Sitemap verified.
 
 ### 2. A 5-level TOC that works on heading-less articles
 
@@ -46,7 +44,7 @@ Heading tree → AI semantic sections → pseudo-heading detection → paragraph
 Engineering details:
 
 - Chinese anchors keep Han characters: `[^\w\u4e00-\u9fa5\s-]`, so they never degrade to `heading-0`;
-- `IntersectionObserver` scroll highlighting + accordion tree, without mutating the article DOM;
+- `scroll` listener + `getBoundingClientRect()` with a 120px viewport offset + accordion tree, without mutating the article DOM;
 - pseudo-heading detection has length/count thresholds; paragraph navigation has a minimum character count; short posts do not get a forced TOC;
 - AI only generates a `sections[]` JSON at build time: zero runtime requests, zero keys, zero cost.
 
@@ -77,11 +75,35 @@ Light/dark themes are driven by CSS variables; the vinyl player, force-directed 
 | --- | --- |
 | Framework | Astro 7.1.6 |
 | UI / styling / types | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
-| Build | 59 pages / ~6.5s (Node 22.23.2 · pnpm 10.18) |
+| Build | ~60 pages / ~6–12s (Node 22.23.2 · pnpm 10.18) |
 | Runtime AI dependency | 0 (SmartToc reads static JSON; ChatWidget is optional) |
 | Third-party analytics | opt-in; no ID, no script |
 | Bilingual routes | `/` Chinese · `/en/` English |
 | Smart TOC | 5 fallback levels |
+
+### Core technology, and the details that are easy to miss
+
+| Layer | Implementation | Key file |
+| --- | --- | --- |
+| Content & routing | Astro content collections + `lang` field; `/` and `/en/` share layouts | `src/content.config.ts`, `astro.config.mjs` |
+| Rendering | `output: 'static'`; `render(entry)`; rehype anchors + dual Shiki themes | `src/pages/article/[...slug].astro` |
+| Right TOC rail | `HomeSider` is 16rem wide on article pages; inner TOC is sticky; `SmartToc` has five fallback levels | `HomeSider.astro`, `SilentXxSmartToc.tsx` |
+| Right-side toolbar | Bottom-right dock, 100px scroll show/hide, collapsible; top/bottom/AI actions | `FloatingGroup.astro` |
+| Theme switching | Inline first-paint check prevents flash; View Transitions circular reveal | `Layout.astro`, `ThemeToggle.astro` |
+| Language & menu | `IntegratedMenu` groups language/theme/font/music; mobile drawer | `IntegratedMenu.astro`, `MobileDrawer.astro` |
+| Search & SEO | Build-time `search-index.json`; canonical/OG/JSON-LD/RSS/Sitemap | `src/pages/data/search-index.json.ts`, `SEOHead.astro` |
+| Publishing | Gist draft → Git Data API atomic commit → Vercel → commit status | `wrs-api` (separate repo) |
+
+A few details that are easy to miss:
+
+- The article TOC rail is 16rem wide, with an inner `sticky` TOC that follows the scroll; it lives in a separate DOM tree and never rewrites the article structure.
+- The right-side toolbar (bottom-right dock) uses a 100px `scrollY` threshold; back-to-top and scroll-to-bottom are throttled at 300ms to avoid click jitter.
+- The toolbar's AI button does not own chat state; it only dispatches `open-ai-chat`, so ChatWidget can be replaced or removed independently.
+- Theme boot reads `localStorage.theme`, falls back to `prefers-color-scheme`, and applies the class before paint; the toggle uses `startViewTransition` from the button position, with a direct fallback.
+- Article anchors keep Han characters instead of degrading to `heading-0`; SmartToc computes the active section from scroll position, not DOM order.
+- The search index is build-time JSON with zero runtime requests; it currently indexes Chinese posts only, and an English index is a v1.2 TODO.
+
+See [docs/技术文档.md](docs/技术文档.md), sections 2–3, for the full architecture and implementation notes.
 
 ---
 
@@ -131,7 +153,7 @@ pnpm build        # static output in dist/
 pnpm preview      # preview the build
 ```
 
-Verified build: **59 pages in ~6.5 seconds** (2026-11-29, Node 22.23.2 / pnpm 10.18).
+Verified build: **~60 pages (Astro build count 59–60; `dist` contains 60 HTML files including 404), ~6–12s** (2026-11-29, Node 22.23.2 / pnpm 10.18).
 
 ### The first four files to change
 
@@ -182,6 +204,8 @@ English posts live under `src/content/blog/en/` with `lang: 'en'`. Category-to-r
 | 📑 5-level Smart TOC | Heading tree / AI sections / pseudo headings / paragraphs / fallback | `src/components/layout/SilentXxSmartToc.tsx` |
 | 🌐 Chinese/English | Astro i18n routing + `lang` field | `astro.config.mjs`, `src/lib/i18n.ts` |
 | 🎨 Light/dark themes | CSS variables + Tailwind 4 | `src/styles/` |
+| 🌗 Flash-free theme switch | Inline first-paint check + View Transitions circular reveal | `src/layouts/Layout.astro`, `src/components/theme/ThemeToggle.astro` |
+| 🧰 Right-side toolbar | Bottom-right dock, scroll show/hide, collapse, top/bottom/AI actions | `src/components/layout/FloatingGroup.astro` |
 | 🗺️ Tag knowledge graph | SVG force layout, zoom/pan/breathing animation | `src/pages/tags/index.astro` |
 | 🔎 Search index | Build-time `/data/search-index.json` | `src/pages/data/search-index.json.ts` |
 | 📰 RSS + Sitemap | Bilingual feeds + full sitemap | `src/pages/rss.xml.ts`, `src/pages/en/rss.xml.ts`, `src/pages/sitemap-index.xml.ts` |
@@ -363,17 +387,14 @@ The code is MIT. Brand assets in `public/img/` and the sample text in `src/conte
 
 - Found a bug? Open an [issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues) with reproduction steps, Node/pnpm versions, and a screenshot.
 - Want a feature? Open an issue first and describe the use case. This is a personal production theme with limited maintenance bandwidth, but **real use cases** get priority.
-- Want to help extract the pure template? The v1.2 migration checklist is in [docs/技术文档.md](docs/技术文档.md), section 7.
+- Want to help extract the pure template? The v1.2 migration checklist is in [docs/技术文档.md](docs/技术文档.md), section 8.
 
 ---
 
 ## 🙏 Credits
 
-Lineage matters:
-
-- [Cosine's Blog](https://space.cosine.ren/) — the layout and temperament started here.
-- [Hexo Shoka](https://github.com/amehime/hexo-theme-shoka) — Shoka's design language influenced many later Astro ports.
-- [Astro](https://astro.build/) · [Tailwind CSS](https://tailwindcss.com/) · [shadcn/ui](https://ui.shadcn.com/) · [React](https://react.dev/) · [Vercel](https://vercel.com/)
+- [余弦の博客](https://space.cosine.ren/)
+- [Hexo Shoka](https://github.com/amehime/hexo-theme-shoka)
 
 ---
 

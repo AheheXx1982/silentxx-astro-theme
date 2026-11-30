@@ -131,8 +131,10 @@
 ### 4.1 Description（建议值）
 
 ```text
-A production-tested Astro 7 blog theme for content creators: 5-level Smart TOC, zh/en i18n, Tailwind CSS 4, dark mode, knowledge graph, SEO-ready. 生产环境沉淀的 Astro 7 博客主题。
+一套在生产站跑了 15 个月、历经多个版本迭代与数百项细节优化的 Astro 7 双语博客主题。内置五级智能目录、知识图谱与构建期搜索索引。A battle-tested Astro 7 blog theme.
 ```
+
+> 2026-12-01 已采用上方描述。旧版“基于 Astro 7 的博客主题。A production-tested Astro 7 blog theme.”信息量不足，已弃用。
 
 ### 4.2 Topics（建议 16 个）
 

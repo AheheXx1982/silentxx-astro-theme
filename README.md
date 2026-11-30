@@ -1,9 +1,9 @@
 # 🚀 SilentXx Astro Theme
 
-> **一套在生产站上跑了 15 个月的 Astro 7 博客主题。**
+> **一套在生产站上跑了 15 个月、历经多个版本迭代与数百项细节优化的 Astro 7 博客主题。**
 > 五级智能目录 · 中英双语路由 · 知识图谱 · 构建期搜索索引 · 完整 SEO 基础设施
 >
-> _A production-tested Astro 7 blog theme with a 5-level Smart TOC, zh/en routing, a force-directed knowledge graph, and SEO out of the box._
+> _A battle-tested Astro 7 blog theme, refined through multiple major versions and hundreds of detail-level improvements._
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-7.x-ff5d01?logo=astro)](https://astro.build/)
@@ -33,7 +33,7 @@ Astro 7 不是改个版本号。内容集合的主键从 `slug` 变成 `id`，`r
 - Tailwind 升到 4.3.x + `@tailwindcss/vite`；
 - `z.enum()` + `default()` 被 schema 拒绝，`lang` 改为 `z.string().optional()`。
 
-结果：59 页构建通过，中英文文章、标签、RSS、Sitemap 全量回归。
+结果：约 60 页构建通过，中英文文章、标签、RSS、Sitemap 全量回归。
 
 ### 2. 五级智能目录：让没有标题的文章也有导航
 
@@ -46,7 +46,7 @@ Astro 7 不是改个版本号。内容集合的主键从 `slug` 变成 `id`，`r
 工程细节：
 
 - 中文锚点保留汉字：`[^\w\u4e00-\u9fa5\s-]`，不会退化成 `heading-0`；
-- `IntersectionObserver` 滚动高亮 + 手风琴树，不修改正文 DOM；
+- `scroll` 监听 + `getBoundingClientRect()` 计算 120px 视口偏移，手风琴树，不修改正文 DOM；
 - 伪标题识别有长度/数量阈值，段落导航有最短字数，短文不强行生成；
 - AI 只在构建期生成 `sections[]` JSON，运行时零请求、零 Key、零费用。
 
@@ -77,11 +77,35 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 | --- | --- |
 | 框架 | Astro 7.1.6 |
 | UI / 样式 / 类型 | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
-| 构建 | 59 页 / 约 6.5 秒（Node 22.23.2 · pnpm 10.18） |
+| 构建 | 约 60 页 / 约 6–12 秒（Node 22.23.2 · pnpm 10.18） |
 | 运行时 AI 依赖 | 0（SmartToc 读静态 JSON；ChatWidget 可选） |
 | 第三方统计 | opt-in；不配 ID 不加载 |
 | 双语路由 | `/` 中文 · `/en/` 英文 |
 | 智能目录 | 5 级降级 |
+
+### 核心技术，与那些容易被忽略的细节
+
+| 层 | 实现 | 关键文件 |
+| --- | --- | --- |
+| 内容与路由 | Astro content collections + `lang` 字段；`/` 与 `/en/` 共用布局 | `src/content.config.ts`、`astro.config.mjs` |
+| 渲染 | `output: 'static'`；`render(entry)`；rehype 锚点 + Shiki 双主题 | `src/pages/article/[...slug].astro` |
+| 右侧目录栏 | `HomeSider` 文章页宽度 16rem；内部目录 sticky；`SmartToc` 五级降级 | `HomeSider.astro`、`SilentXxSmartToc.tsx` |
+| 右侧工具栏 | 右下悬浮、按 100px 滚动阈值显隐、可收起；回顶/回底/AI 入口 | `FloatingGroup.astro` |
+| 主题切换 | 首屏 inline 检测防闪烁；View Transitions 圆形扩散 | `Layout.astro`、`ThemeToggle.astro` |
+| 语言与菜单 | `IntegratedMenu` 聚合语言/主题/字体/音乐；移动端抽屉 | `IntegratedMenu.astro`、`MobileDrawer.astro` |
+| 搜索与 SEO | 构建期 `search-index.json`；canonical/OG/JSON-LD/RSS/Sitemap | `src/pages/data/search-index.json.ts`、`SEOHead.astro` |
+| 发布链路 | Gist 草稿 → Git Data API 单次提交 → Vercel → commit status | `wrs-api`（独立仓库） |
+
+几个容易被忽略的细节：
+
+- 右侧目录栏在文章页宽度固定 16rem，内部目录 `sticky`，向下滚动时目录跟随；它和正文是两套 DOM，TOC 不会改写文章结构。
+- 右下工具栏按 `scrollY` 的 100px 阈值显隐；回到顶部/滚到底部都做了 300ms 节流，避免连点抖动。
+- 工具栏的 AI 按钮不直接持有聊天状态，只派发 `open-ai-chat` 事件；ChatWidget 可以独立替换或关闭。
+- 主题切换先读 `localStorage.theme`，没有记录时跟随 `prefers-color-scheme`；切换时用 `startViewTransition` 从按钮位置做圆形扩散，不支持时直接降级。
+- 文章锚点保留中文，不会退化成 `heading-0`；SmartToc 用滚动位置计算当前章节，不依赖正文标题的 DOM 顺序。
+- 搜索索引是构建期 JSON，运行时零请求；当前只索引中文文章，英文索引是 v1.2 的待办。
+
+更完整的架构、组件分层与实现细节见 [docs/技术文档.md](docs/技术文档.md) 第 2–3 节。
 
 ---
 
@@ -131,7 +155,7 @@ pnpm build        # 静态构建到 dist/
 pnpm preview      # 预览构建结果
 ```
 
-构建验证：**59 个页面，约 6.5 秒**（2026-11-29，Node 22.23.2 / pnpm 10.18）。
+构建验证：**约 60 页（Astro 构建计数 59–60；`dist` 含 404 共 60 个 HTML），约 6–12 秒**（2026-11-29，Node 22.23.2 / pnpm 10.18）。
 
 ### 第一次改这 4 个地方
 
@@ -182,6 +206,8 @@ cover: '/img/cover.webp'
 | 📑 五级智能目录 | 标题树 / AI 章节 / 伪标题 / 段落 / 兜底 | `src/components/layout/SilentXxSmartToc.tsx` |
 | 🌐 中英双语 | Astro i18n 路由 + `lang` 字段 | `astro.config.mjs`、`src/lib/i18n.ts` |
 | 🎨 亮暗双主题 | CSS 变量 + Tailwind 4 | `src/styles/` |
+| 🌗 无闪烁主题切换 | 首屏 inline 检测 + View Transitions 圆形扩散 | `src/layouts/Layout.astro`、`src/components/theme/ThemeToggle.astro` |
+| 🧰 右侧工具栏 | 右下悬浮、滚动显隐、展开收起、回顶/回底/AI 入口 | `src/components/layout/FloatingGroup.astro` |
 | 🗺️ 标签知识图谱 | SVG 力导向、缩放/拖拽/呼吸动效 | `src/pages/tags/index.astro` |
 | 🔎 搜索索引 | 构建期生成 `/data/search-index.json` | `src/pages/data/search-index.json.ts` |
 | 📰 RSS + Sitemap | 中英双语 Feed + 全站 Sitemap | `src/pages/rss.xml.ts`、`src/pages/en/rss.xml.ts`、`src/pages/sitemap-index.xml.ts` |
@@ -363,17 +389,14 @@ Astro 7.1.x、React 19、Tailwind CSS 4、TypeScript 5.9。Node ≥ 22，推荐 
 
 - 发现 bug：提 [Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)，附上复现步骤、Node/pnpm 版本、报错截图。
 - 想加功能：先开 Issue 聊清楚场景，再动手。这个仓库是个人生产主题，维护带宽有限，但**真实的使用场景**会优先。
-- 想帮忙抽纯模板：v1.2 的迁移清单在 [docs/技术文档.md](docs/技术文档.md) 第 7 节，欢迎认领。
+- 想帮忙抽纯模板：v1.2 的迁移清单在 [docs/技术文档.md](docs/技术文档.md) 第 8 节，欢迎认领。
 
 ---
 
 ## 🙏 致谢
 
-血脉这件事，得认：
-
-- [余弦の博客](https://space.cosine.ren/) —— 师傅。这个主题的布局与气质从她那里出发。
-- [Hexo Shoka](https://github.com/amehime/hexo-theme-shoka) —— 太师傅。Shoka 的设计语言影响了很多后来的 Astro 复刻。
-- [Astro](https://astro.build/) · [Tailwind CSS](https://tailwindcss.com/) · [shadcn/ui](https://ui.shadcn.com/) · [React](https://react.dev/) · [Vercel](https://vercel.com/)
+- [余弦の博客](https://space.cosine.ren/)
+- [Hexo Shoka](https://github.com/amehime/hexo-theme-shoka)
 
 ---
 
