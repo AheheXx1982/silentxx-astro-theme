@@ -1,7 +1,7 @@
 # 🚀 SilentXx Astro Theme
 
 > **A battle-tested Astro 7 blog theme, refined through multiple major versions and hundreds of detail-level improvements.**
-> 5-level Smart TOC · Chinese/English routing · knowledge graph · build-time search index · SEO out of the box
+> One content model for two languages · tag knowledge graph · build-time search index · SEO infrastructure included
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Astro](https://img.shields.io/badge/Astro-7.x-ff5d01?logo=astro)](https://astro.build/)
@@ -9,15 +9,12 @@
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A522-339933?logo=node.js)](https://nodejs.org/)
-[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[🌍 Live Demo](https://silentxx.com) · [📖 中文](README.md) · [📚 Docs](#-documentation-index) · [🧭 Updates](docs/更新记录.md) · [🐛 Issues](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
-
-![SilentXx Astro Theme — light homepage](docs/screenshots/home-light.webp)
+[🌍 Live Demo](https://silentxx.com) · [📖 中文](README.md) · [📚 Docs](#-documentation-index) · [🧭 Updates](docs/更新记录.md)
 
 ---
 
-## 🔧 Engineering: five hard problems, and how they were solved
+## 🔧 Engineering: four hard problems, and how they were solved
 
 This is not a reskinned theme. Each of these is real work on a content site.
 
@@ -33,29 +30,14 @@ Astro 7 is not a version bump. The content collection key changed from `slug` to
 
 Result: ~60 pages build cleanly, with Chinese/English articles, tags, RSS, and Sitemap verified.
 
-### 2. A 5-level TOC that works on heading-less articles
-
-Most articles migrated from WeChat, forums, or legacy CMSs have no Markdown heading structure. A conventional TOC component just says "No table of contents." SmartToc falls back through five levels:
-
-```
-Heading tree → AI semantic sections → pseudo-heading detection → paragraph navigation → hidden
-```
-
-Engineering details:
-
-- Chinese anchors keep Han characters: `[^\w\u4e00-\u9fa5\s-]`, so they never degrade to `heading-0`;
-- `scroll` listener + `getBoundingClientRect()` with a 120px viewport offset + accordion tree, without mutating the article DOM;
-- pseudo-heading detection has length/count thresholds; paragraph navigation has a minimum character count; short posts do not get a forced TOC;
-- AI only generates a `sections[]` JSON at build time: zero runtime requests, zero keys, zero cost.
-
-### 3. Bilingual is one content model, not two copies
+### 2. Bilingual is one content model, not two copies
 
 - One content collection, routed by a `lang` field; `/` and `/en/` share layouts, components, and styles;
 - per-page `canonical / OG / Twitter Card / JSON-LD`; bilingual RSS and Sitemap;
 - a build-time search index for the in-site AI assistant;
 - known gap: `hreflang` is not implemented yet — it needs a zh/en route-pairing list first, otherwise it points users at 404s.
 
-### 4. One-click publishing for a static site
+### 3. One-click publishing for a static site
 
 The writing studio turns static-site publishing into a complete chain:
 
@@ -65,9 +47,9 @@ Gist draft → single atomic GitHub Git Data API commit → Vercel build → com
 
 No database, no CMS, no always-on service. Publishing is still one git commit + one build. That is the engineering answer to "a static site can still have a comfortable writing backend."
 
-### 5. The visual layer is engineering too
+### 4. The visual layer is engineering too
 
-Light/dark themes are driven by CSS variables; the vinyl player, force-directed tag graph, mobile drawer, and floating dock are separate components. The screenshots are not design mockups — they are those components rendering real content.
+Light/dark themes are driven by CSS variables; the vinyl player, force-directed tag graph, mobile drawer, and floating dock are separate components with their own state, not one global instance. The visuals are not mockups — they are those components rendering real content.
 
 ### Engineering facts
 
@@ -76,10 +58,9 @@ Light/dark themes are driven by CSS variables; the vinyl player, force-directed 
 | Framework | Astro 7.1.6 |
 | UI / styling / types | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
 | Build | ~60 pages / ~6–12s (Node 22.23.2 · pnpm 10.18) |
-| Runtime AI dependency | 0 (SmartToc reads static JSON; ChatWidget is optional) |
+| Runtime AI dependency | 0 (TOC data is build-time JSON; ChatWidget is optional) |
 | Third-party analytics | opt-in; no ID, no script |
 | Bilingual routes | `/` Chinese · `/en/` English |
-| Smart TOC | 5 fallback levels |
 
 ### Core technology, and the details that are easy to miss
 
@@ -87,7 +68,7 @@ Light/dark themes are driven by CSS variables; the vinyl player, force-directed 
 | --- | --- | --- |
 | Content & routing | Astro content collections + `lang` field; `/` and `/en/` share layouts | `src/content.config.ts`, `astro.config.mjs` |
 | Rendering | `output: 'static'`; `render(entry)`; rehype anchors + dual Shiki themes | `src/pages/article/[...slug].astro` |
-| Right TOC rail | `HomeSider` is 16rem wide on article pages; inner TOC is sticky; `SmartToc` has five fallback levels | `HomeSider.astro`, `SilentXxSmartToc.tsx` |
+| Right TOC rail | `HomeSider` is 16rem wide on article pages; inner TOC is sticky; heading tree first, paragraph fallback | `HomeSider.astro`, `SilentXxSmartToc.tsx` |
 | Right-side toolbar | Bottom-right dock, 100px scroll show/hide, collapsible; top/bottom/AI actions | `FloatingGroup.astro` |
 | Theme switching | Inline first-paint check prevents flash; View Transitions circular reveal | `Layout.astro`, `ThemeToggle.astro` |
 | Language & menu | `IntegratedMenu` groups language/theme/font/music; mobile drawer | `IntegratedMenu.astro`, `MobileDrawer.astro` |
@@ -100,7 +81,7 @@ A few details that are easy to miss:
 - The right-side toolbar (bottom-right dock) uses a 100px `scrollY` threshold; back-to-top and scroll-to-bottom are throttled at 300ms to avoid click jitter.
 - The toolbar's AI button does not own chat state; it only dispatches `open-ai-chat`, so ChatWidget can be replaced or removed independently.
 - Theme boot reads `localStorage.theme`, falls back to `prefers-color-scheme`, and applies the class before paint; the toggle uses `startViewTransition` from the button position, with a direct fallback.
-- Article anchors keep Han characters instead of degrading to `heading-0`; SmartToc computes the active section from scroll position, not DOM order.
+- Article anchors keep Han characters instead of degrading to `heading-0`; short posts do not get a forced TOC that would be longer than the article.
 - The search index is build-time JSON with zero runtime requests; it currently indexes Chinese posts only, and an English index is a v1.2 TODO.
 
 See [docs/技术文档.md](docs/技术文档.md), sections 2–3, for the full architecture and implementation notes.
@@ -111,32 +92,12 @@ See [docs/技术文档.md](docs/技术文档.md), sections 2–3, for the full a
 
 | | |
 | --- | --- |
-| ✅ **What it is** | A real **Astro theme implementation** distilled from a daily-updated production site: layouts, components, bilingual routing, Smart TOC, knowledge graph, SEO, RSS/Sitemap — all shipping code, not a demo collage. |
+| ✅ **What it is** | A real **Astro theme implementation** distilled from a daily-updated production site: layouts, components, bilingual routing, article TOC, knowledge graph, SEO, RSS/Sitemap — all shipping code, not a demo collage. |
 | ✅ **Who it is for** | Developers who want an Astro blog with real detail; creators who need Chinese typography, bilingual content, long-form TOCs, and a knowledge graph; anyone building a content-site foundation. |
 | ⚠️ **What it is not (yet)** | A zero-config, `create astro`-style pure template. The repo still contains the author's site pages (courses, tools, trading, etc.) and hard-coded personal branding. **Deploy it as-is and you get SilentXx's site, not yours.** |
 | 🎯 **What v1.2 will do** | Extract those site-specific pages, add an `examples/minimal` directory, and ship a migration checklist. Until then, use the "Reuse guide" below to trim it manually. |
 
 **In one sentence**: treat it as a **disassemblable, battle-tested theme parts bin**, not a finished product. You will enjoy it much more that way.
-
----
-
-## 🖼️ Screenshots
-
-| Light | Dark |
-| --- | --- |
-| ![Light](docs/screenshots/home-light.webp) | ![Dark](docs/screenshots/home-dark.webp) |
-
-| Article page + 5-level Smart TOC | Writing studio (ecosystem demo) |
-| --- | --- |
-| ![Smart TOC](docs/screenshots/article-smart-toc.webp) | ![Writing studio](docs/screenshots/writing-studio.webp) |
-
-<p align="center">
-  <img src="docs/screenshots/mobile.webp" width="300" alt="Mobile" />
-  <br />
-  <sub>Mobile: drawer menu, single-column cards, bottom navigation</sub>
-</p>
-
-> Screenshots come from the production site silentxx.com, not a design mock. The writing-studio shot is the public demo at `/studio`; its content stays in your browser.
 
 ---
 
@@ -201,7 +162,7 @@ English posts live under `src/content/blog/en/` with `lang: 'en'`. Category-to-r
 
 | Feature | Implementation | Key file |
 | --- | --- | --- |
-| 📑 5-level Smart TOC | Heading tree / AI sections / pseudo headings / paragraphs / fallback | `src/components/layout/SilentXxSmartToc.tsx` |
+| 📑 Article TOC | Heading tree when headings exist; paragraph fallback when they don't | `src/components/layout/SilentXxSmartToc.tsx` |
 | 🌐 Chinese/English | Astro i18n routing + `lang` field | `astro.config.mjs`, `src/lib/i18n.ts` |
 | 🎨 Light/dark themes | CSS variables + Tailwind 4 | `src/styles/` |
 | 🌗 Flash-free theme switch | Inline first-paint check + View Transitions circular reveal | `src/layouts/Layout.astro`, `src/components/theme/ThemeToggle.astro` |
@@ -216,33 +177,7 @@ English posts live under `src/content/blog/en/` with `lang: 'en'`. Category-to-r
 | 🧱 shadcn/ui | Radix + Tailwind components | `src/components/ui/` |
 | 🖼️ Cover system | Category mapping + first-image extraction + default pool | `src/lib/cover.ts` |
 
-### About the “AI TOC”
-
-SmartToc's AI mode **does not call an LLM in the browser**. It reads static JSON generated at build time:
-
-```json
-{
-  "sections": [
-    { "title": "1. Do the three calculations first", "anchor": "1-do-the-three-calculations-first" },
-    { "title": "2. Margin of safety is not 'sell after it drops'", "anchor": "2-margin-of-safety" }
-  ]
-}
-```
-
-Place it at `public/toc-data/<slug>.json`. No API key, no runtime cost, no privacy risk. AI only helps name sections for heading-less articles; rendering stays static.
-
-The component is also published on npm: [`silentxx-smart-toc`](https://www.npmjs.com/package/silentxx-smart-toc) ([standalone repo](https://github.com/AheheXx1982/silentxx-smart-toc)).
-
-```bash
-pnpm add silentxx-smart-toc
-```
-
-```astro
----
-import { SilentXxSmartToc } from 'silentxx-smart-toc';
----
-<SilentXxSmartToc client:load />
-```
+> The TOC component can read `public/toc-data/<slug>.json` (generated before build) and does a static read at runtime. It is also published on npm: [`silentxx-smart-toc`](https://www.npmjs.com/package/silentxx-smart-toc).
 
 ---
 
@@ -276,7 +211,7 @@ silentxx-astro-theme/
 | Path | Status | Notes |
 | --- | --- | --- |
 | `src/components/layout/`, `src/components/post/`, `src/components/ui/` | ✅ Reuse | Theme skeleton |
-| `src/components/layout/SilentXxSmartToc.tsx` | ✅ Reuse | Or use the npm package |
+| `src/components/layout/SilentXxSmartToc.tsx` | ✅ Reuse | Article TOC component, or use the npm package |
 | `src/lib/`, `src/styles/`, `src/layouts/` | ✅ Reuse | Content/cover/i18n/layout |
 | `src/pages/article/`, `articles/`, `categories/`, `tags/`, `archives/` | ✅ Reuse | Core blog routes |
 | `src/pages/index.astro`, `about.md`, `blog.astro` | 🟡 Adapt | Homepage and personal intro |
@@ -295,7 +230,7 @@ The theme is the entry point. The production site grew a full content system on 
 
 | System | What it does | Relationship to the theme | Link |
 | --- | --- | --- | --- |
-| **SmartToc** | 5-level smart table of contents | Built into the theme; also an npm package | [npm](https://www.npmjs.com/package/silentxx-smart-toc) · [repo](https://github.com/AheheXx1982/silentxx-smart-toc) |
+| **SmartToc** | Article TOC component | Built into the theme; also an npm package | [npm](https://www.npmjs.com/package/silentxx-smart-toc) · [repo](https://github.com/AheheXx1982/silentxx-smart-toc) |
 | **Writing Studio** (`wrs-api`) | Cloud drafts (GitHub Gist), split-pane Markdown preview, one-click publish to a static site (single atomic GitHub API commit), deploy-status polling | The theme's `/admin/editor` talks to it; the backend is a separate Vercel project | [Public demo `/studio`](https://silentxx.com/studio) (read-only, no token) |
 | **Reading Desk** | Paragraph-level annotations on posts, reading progress, bookshelf, Obsidian note/graph links, AI distillation | Mounted on post pages; data goes through a separate engage API | Private (admin) |
 | **Unified knowledge graph** | One ForceGraph engine with hover/touch states, radial layout, modal | The theme's `/tags` and tag modal | [Tags](https://silentxx.com/tags) |
@@ -327,7 +262,7 @@ Key milestones in chronological order:
 | 2026-11-24 | Unified graph engine v1.2 (radial ring / single-click open) |
 | 2026-11-27 | Writing-studio publish pipeline stabilizes |
 | 2026-11-29 | Reading-desk annotations + theme docs v1.1.0 |
-| 2026-12-01 | Docs update: core technology, right-side toolbar, iteration narrative |
+| 2026-12-01 | v1.1.2 docs trim: screenshots and issue entry removed, engineering section rewritten |
 
 Full version with commit hashes, pitfalls, and design decisions: **[docs/更新记录.md](docs/更新记录.md)** (Chinese).
 
@@ -337,12 +272,13 @@ Full version with commit hashes, pitfalls, and design decisions: **[docs/更新�
 
 | Version | Goal | Status |
 | --- | --- | --- |
-| **v1.1.0** | Docs, screenshots, SEO metadata, analytics opt-in, update log | ✅ 2026-11-29 |
+| **v1.1.0** | Docs, SEO metadata, analytics opt-in, update log | ✅ 2026-11-29 |
+| **v1.1.2** | Docs trim: screenshots and issue entry removed, engineering section rewritten, repo rebuilt | ✅ 2026-12-01 |
 | **v1.2.0** | Extract a pure theme: remove site-specific pages, add `examples/minimal` and a migration checklist | 🚧 Next |
 | **v1.3.0** | Config schema + `create-silentxx-theme` CLI + theme options (fonts/colors/homepage layout) | 📋 Planned |
 | **v2.0.0** | More languages (Japanese/Traditional Chinese), CMS adapters (Notion/Contentful), theme-market distribution | 💡 Idea |
 
-Want one of these sooner? Open an [issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues). Real users change priorities.
+> The roadmap shows direction, not a delivery promise. This repo first serves the author's own production site.
 
 ---
 
@@ -354,8 +290,8 @@ Astro 7.1.x, React 19, Tailwind CSS 4, TypeScript 5.9. Node ≥ 22, Node 24 LTS 
 **Can I `git clone` it as my own blog?**
 It runs, but you get the author's branding, navigation, and a pile of site-specific pages. Follow the reuse guide, or wait for `examples/minimal` in v1.2.
 
-**Does SmartToc call OpenAI/Claude?**
-No. AI only participates in offline generation of section-title JSON. Runtime is a static read. No key, no request, no cost.
+**Does the runtime need an AI key?**
+No. TOC data is build-time JSON and is read statically at runtime. The AI assistant is an optional external backend; without `PUBLIC_COMPANION_API`, ChatWidget hides itself.
 
 **Do Chinese and English posts have to match one-to-one?**
 No. The `lang` field controls routing; English can be a subset. Pairing them is still recommended to avoid Chinese leaking into the English site (we have hit that bug).
@@ -377,18 +313,19 @@ The code is MIT. Brand assets in `public/img/` and the sample text in `src/conte
 | --- | --- |
 | [docs/技术文档.md](docs/技术文档.md) | Architecture, key implementations, Astro 7 upgrade notes, pitfalls, recovery |
 | [docs/系统矩阵.md](docs/系统矩阵.md) | Interfaces and boundaries between the theme and the writing studio/reading desk/Nebula/analytics/Companion |
-| [docs/更新记录.md](docs/更新记录.md) | Detailed update record: version nodes, key changes, and design decisions, with commit hashes |
-| [docs/SEO.md](docs/SEO.md) | GitHub discoverability audit, keyword map, site SEO checklist, distribution plan |
+| [docs/更新记录.md](docs/更新记录.md) | Version nodes, key changes, and design decisions |
+| [docs/SEO.md](docs/SEO.md) | GitHub discoverability audit, keyword map, site SEO checklist |
 | [CHANGELOG.md](CHANGELOG.md) | Release notes (short, per version) |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | How to file an issue or PR |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute and PR rules |
 
 ---
 
 ## 🤝 Contributing
 
-- Found a bug? Open an [issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues) with reproduction steps, Node/pnpm versions, and a screenshot.
-- Want a feature? Open an issue first and describe the use case. This is a personal production theme with limited maintenance bandwidth, but **real use cases** get priority.
+- This repo has no public issue tracker (Issues / Projects are off), so there are no permanently empty panels.
+- Send changes as a PR: one thing per PR, and it must pass `pnpm build` and `pnpm lint`.
 - Want to help extract the pure template? The v1.2 migration checklist is in [docs/技术文档.md](docs/技术文档.md), section 8.
+- Anything else: reach the author through [silentxx.com](https://silentxx.com).
 
 ---
 
@@ -409,5 +346,5 @@ The code is MIT. Brand assets in `public/img/` and the sample text in `src/conte
 
 <p align="center">
   <sub>Made with ❤️ by <a href="https://silentxx.com">SilentXx</a> · 2025–2026</sub><br />
-  <sub>If a TOC component saves you from rewriting one article, this repo has paid for itself.</sub>
+  <sub>If this set of components saves you one layout rewrite, the repo has paid for itself.</sub>
 </p>

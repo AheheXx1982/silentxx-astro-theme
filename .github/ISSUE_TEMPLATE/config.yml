@@ -1,8 +1,0 @@
-blank_issues_enabled: false
-contact_links:
-  - name: Documentation
-    url: https://github.com/AheheXx1982/silentxx-astro-theme#-文档索引
-    about: Read the docs first — architecture, reuse guide, FAQ, SEO.
-  - name: SmartToc standalone package
-    url: https://github.com/AheheXx1982/silentxx-smart-toc
-    about: Issues about the standalone TOC component belong here.

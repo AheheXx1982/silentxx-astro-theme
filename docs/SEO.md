@@ -4,6 +4,8 @@
 > 审计日期：2026-11-29  
 > 结论先行：**关键词有问题，但关键词不是主因。主因是“这不是一个能直接用的主题”，其次是“没有任何分发动作”。**
 
+> **2026-12-01 决策更新**：仓库定位为「作品展示 + 可复用零件库」，不是社区项目。Issues / Projects 已关闭；界面截图不再入仓；文章目录不再作为主打卖点。本文保留 2026-11-29 的审计数据与推理，作为决策记录；第 4、6、7 节已按新决策修订。
+
 ---
 
 ## 1. 现状数据（真实抓取）
@@ -105,7 +107,7 @@
 - `Astro content collections blog theme`
 - `Astro static blog SEO`
 - `Astro 中文排版 主题`
-- `Astro 五级目录`
+- `Astro 文章目录`
 - `Astro 迁移 Hexo Shoka`
 - `silentxx smart toc`
 
@@ -128,13 +130,13 @@
 
 ## 4. GitHub 元数据修复清单
 
-### 4.1 Description（建议值）
+### 4.1 Description（当前值）
 
 ```text
-一套在生产站跑了 15 个月、历经多个版本迭代与数百项细节优化的 Astro 7 双语博客主题。内置五级智能目录、知识图谱与构建期搜索索引。A battle-tested Astro 7 blog theme.
+一套在生产站跑了 15 个月、历经多个版本迭代与数百项细节优化的 Astro 7 双语博客主题。含双语内容模型、标签知识图谱、构建期搜索索引与完整 SEO 基础设施。A battle-tested Astro 7 blog theme.
 ```
 
-> 2026-12-01 已采用上方描述。旧版“基于 Astro 7 的博客主题。A production-tested Astro 7 blog theme.”信息量不足，已弃用。
+> 2026-12-01 起不再在描述里强调目录组件：它是能力之一，不是主题的定位。
 
 ### 4.2 Topics（建议 16 个）
 
@@ -162,18 +164,17 @@ knowledge-graph
 | 项 | 建议 | 时机 |
 | --- | --- | --- |
 | Homepage | 保持 `https://silentxx.com` | 立即 |
-| Social preview | 上传 1280×640 图 | 立即 |
-| Releases | v1.1.0 | push 后 |
-| Issues | 保持开启，加 bug/feature 模板 | 立即 |
-| Discussions | 开启 Q&A | 可选 |
+| Social preview | 不做；仓库不携带截图素材 | — |
+| Releases | 每次版本发布时更新 | push 后 |
+| Issues | **关闭**：不设公开反馈入口 | 已执行 |
+| Projects | **关闭**：没有看板要维护 | 已执行 |
+| Discussions | 关闭 | 已执行 |
 | Template | 开启 | **v1.2 抽纯模板后** |
 | Pinned repos | 在个人主页置顶 theme + smart-toc | 立即 |
 
-### 4.4 Social preview 文案建议
+### 4.4 Social preview
 
-图面：左侧亮色首页、右侧暗色首页，底部一行：
-
-> **SilentXx Astro Theme** — 5-level Smart TOC · zh/en · Astro 7
+已放弃。仓库不再维护界面截图，社交预览图会随生产站改版过期；需要看图的人直接访问演示站。
 
 ---
 
@@ -217,7 +218,7 @@ knowledge-graph
 
 ### 6.1 第一波（v1.1.0 完成后）
 
-- [ ] GitHub：修 description/topics、发 Release、传 social preview、置顶。
+- [ ] GitHub：修 description/topics、发 Release、置顶。
 - [ ] Astro 官方主题目录提交（https://astro.build/themes/）。
 - [ ] Vercel Templates 提交。
 - [ ] `awesome-astro` / `awesome-static-generators` PR。
@@ -225,16 +226,16 @@ knowledge-graph
 
 ### 6.2 第二波（v1.2 纯模板完成后）
 
-- [ ] Hacker News `Show HN: A 5-level TOC for Astro blogs`
+- [ ] Hacker News `Show HN: A practical article TOC for Astro blogs`
 - [ ] Reddit `r/astrojs` / `r/webdev`（先读版规，别硬广）
 - [ ] V2EX `/go/create` 或 `/go/share`
 - [ ] 小红书 / B 站：30 秒演示“没有标题的文章也能生成目录”
-- [ ] 掘金 / 知乎：技术长文《Astro 7 升级踩坑》《五级目录是怎么设计的》
+- [ ] 掘金 / 知乎：技术长文《Astro 7 升级踩坑》《文章目录是怎么设计的》
 - [ ] 少数派：如果主题的视觉与工作流足够完整
 
 ### 6.3 内容营销选题
 
-1. **《给没有标题的文章做一个目录》**——SmartToc 的设计过程，最容易出圈。
+1. **《给没有标题的文章做一个目录》**——文章目录组件的设计过程，最容易出圈。
 2. **《Astro 5 → 7：一次差点把所有文章搞 404 的升级》**——技术可信度。
 3. **《我为什么把博客主题开源，却不开心》**——真实数据（0 star）与反思，适合小红书/少数派。
 4. **《一个静态博客的 SEO 基础设施清单》**——可复用清单，引流到主题。
@@ -245,10 +246,10 @@ knowledge-graph
 
 | 阶段 | 目标 | 关键动作 | 验收 |
 | --- | --- | --- | --- |
-| 第 1 周 | 止血 | 元数据、README、截图、Release、docs | 仓库首页可信；搜索能命中 |
+| 第 1 周 | 止血 | 元数据、README、Release、docs | 仓库首页可信；搜索能命中 |
 | 第 2–4 周 | 可用 | v1.2 `examples/minimal` + 迁移脚本 | 陌生人 10 分钟改成自己的 |
 | 第 5–6 周 | 分发 | 官方目录、awesome 列表、2 篇技术文 | 首批外部 referrer |
-| 第 7–12 周 | 迭代 | 处理 issue、加 CI、补 demo | 20+ stars、5+ issues、npm 周下载有增长 |
+| 第 7–12 周 | 迭代 | 补 CI、补 demo、把复用流程做顺 | 20+ stars、npm 周下载有增长 |
 
 **不要做的事**：
 
@@ -267,7 +268,7 @@ knowledge-graph
 2. 没有任何分发与维护信号（30%）；
 3. 关键词与首屏信息没接住搜索意图（20%）。
 
-v1.1.0 已经修了第 3 层和第 2 层的一部分（README、截图、文档、opt-in 统计）。**第 1 层要靠 v1.2 的纯模板抽取**——那才是从 0 到 1 的动作。在那之前，任何“优化关键词”的努力，天花板都很低。
+v1.1.0 已经修了第 3 层和第 2 层的一部分（README、文档、opt-in 统计）。**第 1 层要靠 v1.2 的纯模板抽取**——那才是从 0 到 1 的动作。在那之前，任何“优化关键词”的努力，天花板都很低。
 
 ---
 

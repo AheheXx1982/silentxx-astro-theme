@@ -1,7 +1,7 @@
 # 🚀 SilentXx Astro Theme
 
-> **一套在生产站上跑了 15 个月、历经多个版本迭代与数百项细节优化的 Astro 7 博客主题。**
-> 五级智能目录 · 中英双语路由 · 知识图谱 · 构建期搜索索引 · 完整 SEO 基础设施
+> **一套在生产站上跑了 15 个月、历经多个版本迭代与数百项细节优化的 Astro 7 双语博客主题。**
+> 双语内容模型 · 标签知识图谱 · 构建期搜索索引 · 完整 SEO 基础设施
 >
 > _A battle-tested Astro 7 blog theme, refined through multiple major versions and hundreds of detail-level improvements._
 
@@ -11,15 +11,12 @@
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 [![Node](https://img.shields.io/badge/Node.js-%E2%89%A522-339933?logo=node.js)](https://nodejs.org/)
-[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[🌍 在线演示](https://silentxx.com) · [📖 English](README_EN.md) · [📚 文档](#-文档索引) · [🧭 更新记录](docs/更新记录.md) · [🐛 提 Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)
-
-![SilentXx Astro Theme 亮色首页](docs/screenshots/home-light.webp)
+[🌍 在线演示](https://silentxx.com) · [📖 English](README_EN.md) · [📚 文档](#-文档索引) · [🧭 更新记录](docs/更新记录.md)
 
 ---
 
-## 🔧 技术实力：五个工程难点，和它们怎么被解决
+## 🔧 工程：四个真实难点，和它们怎么被解决
 
 这不是一套“换皮主题”。下面几件事，放到真实内容站上都不轻松。
 
@@ -35,29 +32,14 @@ Astro 7 不是改个版本号。内容集合的主键从 `slug` 变成 `id`，`r
 
 结果：约 60 页构建通过，中英文文章、标签、RSS、Sitemap 全量回归。
 
-### 2. 五级智能目录：让没有标题的文章也有导航
-
-从公众号、论坛、旧 CMS 迁移过来的文章，十篇里有八篇没有 Markdown 标题结构。大多数目录组件只会显示“暂无目录”。SmartToc 用五级降级解决：
-
-```
-标题树 → AI 语义章节 → 伪标题识别 → 段落导航 → 不显示
-```
-
-工程细节：
-
-- 中文锚点保留汉字：`[^\w\u4e00-\u9fa5\s-]`，不会退化成 `heading-0`；
-- `scroll` 监听 + `getBoundingClientRect()` 计算 120px 视口偏移，手风琴树，不修改正文 DOM；
-- 伪标题识别有长度/数量阈值，段落导航有最短字数，短文不强行生成；
-- AI 只在构建期生成 `sections[]` JSON，运行时零请求、零 Key、零费用。
-
-### 3. 双语是一套内容模型，不是两份拷贝
+### 2. 双语是一套内容模型，不是两份拷贝
 
 - 一套 content collection，`lang` 字段分流；`/` 与 `/en/` 共用布局、组件和样式；
 - 每页独立 `canonical / OG / Twitter Card / JSON-LD`；RSS 与 Sitemap 双语生成；
 - 构建期产出搜索索引，供站内 AI 助手做本地检索；
 - 已知缺口：`hreflang` 还没做——需要先有中英路由配对清单，不能把用户指向 404。
 
-### 4. 静态站的“一键发布”链路
+### 3. 静态站的“一键发布”链路
 
 写作室把“静态站发布”做成了一条完整链路：
 
@@ -67,9 +49,9 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 
 没有数据库、没有 CMS、没有常驻服务；发布仍然是一次 git 提交 + 一次构建。这是“静态站也能有顺手写作后台”的工程解法。
 
-### 5. 视觉层也是工程
+### 4. 视觉层也是工程
 
-亮/暗主题由 CSS 变量驱动；黑胶播放器、力导向标签图谱、移动端抽屉、悬浮工具栏都是独立组件。你看到的截图不是设计稿，是组件在真实内容上的渲染结果。
+亮/暗主题由 CSS 变量驱动；黑胶播放器、力导向标签图谱、移动端抽屉、悬浮工具栏都是独立组件，各自管理状态，不共享全局实例。视觉不是贴图，是组件在真实内容上的渲染结果。
 
 ### 工程数据
 
@@ -78,10 +60,9 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 | 框架 | Astro 7.1.6 |
 | UI / 样式 / 类型 | React 19 · Tailwind CSS 4.3 · TypeScript 5.9 |
 | 构建 | 约 60 页 / 约 6–12 秒（Node 22.23.2 · pnpm 10.18） |
-| 运行时 AI 依赖 | 0（SmartToc 读静态 JSON；ChatWidget 可选） |
+| 运行时 AI 依赖 | 0（目录数据为构建期 JSON；ChatWidget 可选） |
 | 第三方统计 | opt-in；不配 ID 不加载 |
 | 双语路由 | `/` 中文 · `/en/` 英文 |
-| 智能目录 | 5 级降级 |
 
 ### 核心技术，与那些容易被忽略的细节
 
@@ -89,7 +70,7 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 | --- | --- | --- |
 | 内容与路由 | Astro content collections + `lang` 字段；`/` 与 `/en/` 共用布局 | `src/content.config.ts`、`astro.config.mjs` |
 | 渲染 | `output: 'static'`；`render(entry)`；rehype 锚点 + Shiki 双主题 | `src/pages/article/[...slug].astro` |
-| 右侧目录栏 | `HomeSider` 文章页宽度 16rem；内部目录 sticky；`SmartToc` 五级降级 | `HomeSider.astro`、`SilentXxSmartToc.tsx` |
+| 右侧目录栏 | `HomeSider` 文章页宽度 16rem；内部目录 sticky；有标题走标题树，无标题按段落降级 | `HomeSider.astro`、`SilentXxSmartToc.tsx` |
 | 右侧工具栏 | 右下悬浮、按 100px 滚动阈值显隐、可收起；回顶/回底/AI 入口 | `FloatingGroup.astro` |
 | 主题切换 | 首屏 inline 检测防闪烁；View Transitions 圆形扩散 | `Layout.astro`、`ThemeToggle.astro` |
 | 语言与菜单 | `IntegratedMenu` 聚合语言/主题/字体/音乐；移动端抽屉 | `IntegratedMenu.astro`、`MobileDrawer.astro` |
@@ -98,11 +79,11 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 
 几个容易被忽略的细节：
 
-- 右侧目录栏在文章页宽度固定 16rem，内部目录 `sticky`，向下滚动时目录跟随；它和正文是两套 DOM，TOC 不会改写文章结构。
+- 右侧目录栏在文章页宽度固定 16rem，内部目录 `sticky`，向下滚动时目录跟随；它和正文是两套 DOM，目录不会改写文章结构。
 - 右下工具栏按 `scrollY` 的 100px 阈值显隐；回到顶部/滚到底部都做了 300ms 节流，避免连点抖动。
 - 工具栏的 AI 按钮不直接持有聊天状态，只派发 `open-ai-chat` 事件；ChatWidget 可以独立替换或关闭。
 - 主题切换先读 `localStorage.theme`，没有记录时跟随 `prefers-color-scheme`；切换时用 `startViewTransition` 从按钮位置做圆形扩散，不支持时直接降级。
-- 文章锚点保留中文，不会退化成 `heading-0`；SmartToc 用滚动位置计算当前章节，不依赖正文标题的 DOM 顺序。
+- 文章锚点保留中文，不会退化成 `heading-0`；短文不强行生成目录，避免侧栏比正文还长。
 - 搜索索引是构建期 JSON，运行时零请求；当前只索引中文文章，英文索引是 v1.2 的待办。
 
 更完整的架构、组件分层与实现细节见 [docs/技术文档.md](docs/技术文档.md) 第 2–3 节。
@@ -113,32 +94,12 @@ Gist 草稿 → GitHub Git Data API 单次原子提交 → Vercel 构建 → com
 
 | | |
 | --- | --- |
-| ✅ **它是什么** | 一套从日更生产站沉淀下来的 **Astro 主题实现**：布局、组件、双语路由、智能目录、图谱、SEO、RSS/Sitemap 都是真实在跑的代码，不是 demo 拼图。 |
+| ✅ **它是什么** | 一套从日更生产站沉淀下来的 **Astro 主题实现**：布局、组件、双语路由、文章目录、图谱、SEO、RSS/Sitemap 都是真实在跑的代码，不是 demo 拼图。 |
 | ✅ **适合谁** | 想把 Astro 博客做得“有细节”的开发者；需要中文排版、双语、长文目录、知识图谱的内容创作者；想二次开发一套内容站底座的人。 |
 | ⚠️ **现在还不是** | 一个零配置、`create astro` 式的纯模板。仓库里仍带着作者站点的展示页（课程、工具、交易等），个人品牌配置也是写死的。**直接部署会得到“寂静猎手”的站点，不是你的。** |
 | 🎯 **v1.2 要做的** | 把这些站点专属页抽出去，留下一个 `examples/minimal` 纯主题目录；再补一份“删哪些、改哪些”的迁移脚本。在那之前，请按下方「复用指南」手动裁剪。 |
 
 **一句话**：把它当成一套**可以拆的、经过实战检验的主题零件库**，而不是一个开箱即用的成品。这样你会用得很舒服。
-
----
-
-## 🖼️ 界面
-
-| 亮色首页 | 暗色首页 |
-| --- | --- |
-| ![亮色](docs/screenshots/home-light.webp) | ![暗色](docs/screenshots/home-dark.webp) |
-
-| 文章页 + 五级智能目录 | 写作室（生态示例） |
-| --- | --- |
-| ![智能目录](docs/screenshots/article-smart-toc.webp) | ![写作室](docs/screenshots/writing-studio.webp) |
-
-<p align="center">
-  <img src="docs/screenshots/mobile.webp" width="300" alt="移动端" />
-  <br />
-  <sub>移动端：抽屉菜单 + 单列卡片 + 底部导航</sub>
-</p>
-
-> 截图来自生产站 silentxx.com，不是设计稿。写作室截图是公开演示模式（`/studio`），内容只存在浏览器本地。
 
 ---
 
@@ -203,7 +164,7 @@ cover: '/img/cover.webp'
 
 | 能力 | 实现 | 关键文件 |
 | --- | --- | --- |
-| 📑 五级智能目录 | 标题树 / AI 章节 / 伪标题 / 段落 / 兜底 | `src/components/layout/SilentXxSmartToc.tsx` |
+| 📑 文章目录 | 有标题用标题树；无标题按段落降级 | `src/components/layout/SilentXxSmartToc.tsx` |
 | 🌐 中英双语 | Astro i18n 路由 + `lang` 字段 | `astro.config.mjs`、`src/lib/i18n.ts` |
 | 🎨 亮暗双主题 | CSS 变量 + Tailwind 4 | `src/styles/` |
 | 🌗 无闪烁主题切换 | 首屏 inline 检测 + View Transitions 圆形扩散 | `src/layouts/Layout.astro`、`src/components/theme/ThemeToggle.astro` |
@@ -218,33 +179,7 @@ cover: '/img/cover.webp'
 | 🧱 shadcn/ui | Radix + Tailwind 组件 | `src/components/ui/` |
 | 🖼️ 封面系统 | 分类映射 + 首图提取 + 默认池 | `src/lib/cover.ts` |
 
-### 关于「AI 目录」
-
-SmartToc 的 AI 模式**不在浏览器里调用大模型**。它读取构建期生成的静态 JSON：
-
-```json
-{
-  "sections": [
-    { "title": "一、先把三笔账算出来", "anchor": "一先把三笔账算出来" },
-    { "title": "二、安全边际不是跌了再卖", "anchor": "二安全边际不是跌了再卖" }
-  ]
-}
-```
-
-文件放在 `public/toc-data/<slug>.json`。没有 API Key、没有运行时费用、没有隐私风险；AI 只负责“给没有标题的文章起章节名”，渲染仍然是静态的。
-
-独立组件已发布到 npm：[`silentxx-smart-toc`](https://www.npmjs.com/package/silentxx-smart-toc)（[独立仓库](https://github.com/AheheXx1982/silentxx-smart-toc)）。
-
-```bash
-pnpm add silentxx-smart-toc
-```
-
-```astro
----
-import { SilentXxSmartToc } from 'silentxx-smart-toc';
----
-<SilentXxSmartToc client:load />
-```
+> 目录组件可以读取 `public/toc-data/<slug>.json`（构建前生成），运行时只做静态读取；也单独发布在 npm：[`silentxx-smart-toc`](https://www.npmjs.com/package/silentxx-smart-toc)。
 
 ---
 
@@ -278,7 +213,7 @@ silentxx-astro-theme/
 | 目录 / 文件 | 状态 | 说明 |
 | --- | --- | --- |
 | `src/components/layout/`、`src/components/post/`、`src/components/ui/` | ✅ 直接复用 | 主题骨架 |
-| `src/components/layout/SilentXxSmartToc.tsx` | ✅ 直接复用 | 也可用 npm 包 |
+| `src/components/layout/SilentXxSmartToc.tsx` | ✅ 直接复用 | 文章目录组件，也可用 npm 包 |
 | `src/lib/`、`src/styles/`、`src/layouts/` | ✅ 直接复用 | 内容/封面/i18n/布局 |
 | `src/pages/article/`、`articles/`、`categories/`、`tags/`、`archives/` | ✅ 直接复用 | 博客核心路由 |
 | `src/pages/index.astro`、`about.md`、`blog.astro` | 🟡 改成自己的 | 首页结构与个人介绍 |
@@ -297,7 +232,7 @@ silentxx-astro-theme/
 
 | 系统 | 它做什么 | 与本主题的关系 | 入口 |
 | --- | --- | --- | --- |
-| **SmartToc** | 五级智能目录组件 | 主题内置，也独立发 npm | [npm](https://www.npmjs.com/package/silentxx-smart-toc) · [repo](https://github.com/AheheXx1982/silentxx-smart-toc) |
+| **SmartToc** | 文章目录组件 | 主题内置，也独立发 npm | [npm](https://www.npmjs.com/package/silentxx-smart-toc) · [repo](https://github.com/AheheXx1982/silentxx-smart-toc) |
 | **写作室** (`wrs-api`) | 云端草稿（GitHub Gist）、Markdown 双栏预览、一键发布到静态站（GitHub API 单次原子提交）、发布状态轮询 | 主题的 `/admin/editor` 对接它；后端是独立 Vercel 项目 | [公开演示 `/studio`](https://silentxx.com/studio)（只读、无 token） |
 | **阅读台** | 站内文章逐段批注、阅读进度、书架、与 Obsidian 笔记/图谱联动、AI 整理 | 挂在主题的文章页上；数据走独立 engage API | 私有（管理员） |
 | **统一知识图谱** | 一套 ForceGraph 引擎，支持三态鼠标、触屏、放射布局、弹窗 | 主题的 `/tags` 与标签弹窗 | [标签页](https://silentxx.com/tags) |
@@ -329,7 +264,7 @@ silentxx-astro-theme/
 | 2026-11-24 | 统一图谱引擎 v1.2（放射圆环 / 单击打开） |
 | 2026-11-27 | 写作室一键发布链路稳定产出 |
 | 2026-11-29 | 阅读台批注 + 主题文档体系 v1.1.0 |
-| 2026-12-01 | 主题文档增补：核心技术、右侧工具栏、版本迭代叙事 |
+| 2026-12-01 | v1.1.2 文档精简：移除截图章节与 Issue 入口，重写工程章节 |
 
 完整版本、提交号与设计取舍见 **[docs/更新记录.md](docs/更新记录.md)**。
 
@@ -339,12 +274,13 @@ silentxx-astro-theme/
 
 | 版本 | 目标 | 状态 |
 | --- | --- | --- |
-| **v1.1.0** | 文档体系、截图、SEO 元数据、统计 opt-in、更新记录 | ✅ 2026-11-29 |
+| **v1.1.0** | 文档体系、SEO 元数据、统计 opt-in、更新记录 | ✅ 2026-11-29 |
+| **v1.1.2** | 文档精简：移除截图与 Issue 入口，工程章节重写，仓库重建 | ✅ 2026-12-01 |
 | **v1.2.0** | 抽出纯主题：移除站点专属页，提供 `examples/minimal` 与迁移清单 | 🚧 下一步 |
 | **v1.3.0** | 配置 schema 化 + `create-silentxx-theme` CLI + 主题选项（字体/配色/首页布局） | 📋 计划 |
 | **v2.0.0** | 多语言扩展（日/繁）、CMS 适配层（Notion/Contentful）、主题市场分发 | 💡 想法 |
 
-想要哪个先做，去 [Issues](https://github.com/AheheXx1982/silentxx-astro-theme/issues) 说一声。有人用，优先级就会变。
+> Roadmap 表示方向，不构成交付承诺。这个仓库首先服务于作者自己的生产站。
 
 ---
 
@@ -356,8 +292,8 @@ Astro 7.1.x、React 19、Tailwind CSS 4、TypeScript 5.9。Node ≥ 22，推荐 
 **Q：可以直接 `git clone` 当自己的博客吗？**
 可以跑，但会得到作者的品牌、导航和一堆站点专属页。按「复用指南」删改，或者等 v1.2 的 `examples/minimal`。
 
-**Q：SmartToc 会调用 OpenAI/Claude 吗？**
-不会。AI 只参与“离线生成章节标题 JSON”，运行时是纯静态读取。没有 Key、没有请求、没有费用。
+**Q：运行时需要 AI Key 吗？**
+不需要。目录数据是构建期 JSON，运行时只读静态文件；AI 助手是可选的外部后端，不配 `PUBLIC_COMPANION_API` 就自动隐藏。
 
 **Q：双语内容必须一一对应吗？**
 不必须。`lang` 字段决定路由；英文可以少一些。但建议成对维护，避免英文站出现中文残留（这个坑我们踩过）。
@@ -379,18 +315,19 @@ Astro 7.1.x、React 19、Tailwind CSS 4、TypeScript 5.9。Node ≥ 22，推荐 
 | --- | --- |
 | [docs/技术文档.md](docs/技术文档.md) | 架构、关键实现、Astro 7 升级记录、踩坑、恢复 |
 | [docs/系统矩阵.md](docs/系统矩阵.md) | 主题与写作室/阅读台/星云/统计/Companion 的接口与边界 |
-| [docs/更新记录.md](docs/更新记录.md) | 版本节点、关键变更与设计取舍（含提交号） |
-| [docs/SEO.md](docs/SEO.md) | GitHub 可发现性审计、关键词地图、站点 SEO 清单、分发计划 |
+| [docs/更新记录.md](docs/更新记录.md) | 版本节点、关键变更与设计取舍 |
+| [docs/SEO.md](docs/SEO.md) | GitHub 可发现性审计、关键词地图、站点 SEO 清单 |
 | [CHANGELOG.md](CHANGELOG.md) | 发布记录（按版本，简短） |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | 提 Issue / PR 的正确姿势 |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | 参与方式与 PR 规则 |
 
 ---
 
 ## 🤝 参与
 
-- 发现 bug：提 [Issue](https://github.com/AheheXx1982/silentxx-astro-theme/issues)，附上复现步骤、Node/pnpm 版本、报错截图。
-- 想加功能：先开 Issue 聊清楚场景，再动手。这个仓库是个人生产主题，维护带宽有限，但**真实的使用场景**会优先。
-- 想帮忙抽纯模板：v1.2 的迁移清单在 [docs/技术文档.md](docs/技术文档.md) 第 8 节，欢迎认领。
+- 这个仓库不设公开 Issue 区（Issues / Projects 已关闭），避免出现长期空置的面板。
+- 改动请直接提 PR：一个 PR 做一件事，能通过 `pnpm build` 与 `pnpm lint`。
+- 想帮忙抽纯模板：v1.2 的迁移清单在 [docs/技术文档.md](docs/技术文档.md) 第 8 节。
+- 其他问题：通过 [silentxx.com](https://silentxx.com) 联系作者。
 
 ---
 
@@ -411,5 +348,5 @@ Astro 7.1.x、React 19、Tailwind CSS 4、TypeScript 5.9。Node ≥ 22，推荐 
 
 <p align="center">
   <sub>Made with ❤️ by <a href="https://silentxx.com">SilentXx</a> · 2025–2026</sub><br />
-  <sub>如果一个目录组件能让你少改一次文章结构，这个仓库就值了。</sub>
+  <sub>如果这套组件能让你少改一次布局，这个仓库就值了。</sub>
 </p>
